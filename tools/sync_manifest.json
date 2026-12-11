@@ -1,5 +1,5 @@
 {
- "source_commit": "6deb668fcd7fc8c9e168080362e4902bbcc49632",
+ "source_commit": "363d208c5666dd681d03ceb62bacde04aa2b1cda",
  "files": [
   "blueprints/Dials - H3 + De-rope.json",
   "blueprints/Dials - Image.json",
@@ -97,6 +97,14 @@
   "examples/dials/_archive/one_dial_api.json",
   "examples/dials/_archive/pika_rack.json",
   "examples/dials/_archive/pika_rack_api.json",
+  "examples/dials/dials_h3_turbo_unclamp_video_basins.json",
+  "examples/dials/dials_h3_turbo_unclamp_video_basins_api.json",
+  "examples/dials/dials_krea2_turbo_unclamp_micro_basins.json",
+  "examples/dials/dials_krea2_turbo_unclamp_micro_basins_api.json",
+  "examples/dials/dials_moss_turbo_quality_graft_5s.json",
+  "examples/dials/dials_moss_turbo_quality_graft_5s_api.json",
+  "examples/dials/dials_moss_turbo_unclamp_winner_4s.json",
+  "examples/dials/dials_moss_turbo_unclamp_winner_4s_api.json",
   "examples/dials/dials_picture_groups_pika_derope.json",
   "examples/dials/dials_picture_groups_pika_derope_api.json",
   "examples/dials/dials_picture_pika_derope.json",

@@ -4,7 +4,7 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `6deb668fcd7fc8c9e168080362e4902bbcc49632` (2026-12-11T07:01:23-05:00 dials(basins): add Krea 2 (SingleStreamDiT) support to MAIDialBasinRack)
+- commit: `363d208c5666dd681d03ceb62bacde04aa2b1cda` (2026-12-11T09:51:37-05:00 dials: add 4 ready-to-drop 3-family Turbo Unclamp & Basin example workflows + nodes.py polish)
 - MAINodes version at that commit: 1.2.11
 - synced: 2026-12-11
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout> --ref dials-turbo-basins-2026-12-11`
@@ -15,15 +15,15 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | area | files | bytes |
 |---|---|---|
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
-| dials package (Python) | 12 | 200068 |
+| dials package (Python) | 12 | 200077 |
 | dials research notes | 65 | 322191 |
-| example workflows | 24 | 1143731 |
+| example workflows | 32 | 1215045 |
 | blueprints | 2 | 153412 |
 | tests | 19 | 198351 |
 | rack web file | 1 | 135143 |
 | node help pages | 4 | 16190 |
 | generated | 1 | 8560 |
-| **total** | 135 | 2499981 |
+| **total** | 143 | 2571304 |
 
 The full list is in `tools/sync_manifest.json`.
 

@@ -502,10 +502,21 @@
   <p class="note"><b><code>529 KB</code> Zero-Hook Krea 2 Kohya Basin LoRAs (<code>Exp 14</code> — completes the 3-family <code>DeTangle</code> trifecta!):</b> Silences Steps 2–4 by up to <b><code>17.2×</code></b> (<code>SNR 31.09×</code>, held-out Step-1 <code>cos = 1.000</code>). Loaded via <b>plain vanilla ComfyUI <code>LoraLoaderModelOnly</code> (Row 2, 0 hooks!)</b>, it matches explicit Step-1 gating (Row 3) with <code>-41%</code> less drift than unreg while capturing <code>91%</code> of <code>MAIDialBasinRack</code>'s Clockmaker diversity (<code>DINO 16.71</code>).</p>
 </div>
 
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp15_krea2_28block_pr_atlas.png" alt="Exp 15 Full 28-Block Krea 2 Counterfactual PR Atlas showing bimodal collapse at B07-09 and B22-24" data-zoom="Exp 15: Full 28-block Krea 2 counterfactual PR atlas reveals a bimodal two-stage diversity collapse — primary Early-Mid Spatial Cliff at B07–B09 (sp_PR 0.608, ch_PR 0.551) plus secondary Late AdaLN Kick Dip at B22–B24 (sp_PR 0.717 at B23).">
+    <p class="note"><b>Bimodal 28-Block Collapse Atlas (<code>Exp 15</code>):</b> Krea 2 suffers two distinct diversity bottlenecks — an <b>Early-Mid spatial cliff at <code>B07–09</code></b> (<code>sp_PR 0.608</code>) and a <b>Late AdaLN dip at <code>B22–24</code></b> (<code>sp_PR 0.717</code>).</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp15_krea2_depth_8corners_beach.jpg" alt="Exp 15 Depth-Factorized Basin Steering Double Dissociation on Sunset Beach Woman" data-zoom="Exp 15 Depth-Factorized 2x2 Double Dissociation (s5001, 9.1 MB R1, 4 NFEs): Early-Mid B06+10+14 (Row 1) jumps Beach PatD +41% (21.36 vs 15.10) and LumD 3.65x — look at corner c7 (+++), which literally mirrors the entire Pacific coastline & wooden pier left-to-right on the locked seed! Conversely, Late B17+20+23 dominates Clockmaker studio lighting & props (LumD 2.65x higher, PatD +25%).">
+    <p class="note"><b>Depth-Factorized 2×2 Double Dissociation (<code>s5001</code>):</b> <b>Early-Mid <code>B06+10+14</code></b> (Row 1) owns global coastline geometry (<code>PatD +41%</code>, <code>LumD 3.65×</code> — watch <b><code>c7 (+++)</code> mirror the entire Pacific beach &amp; pier left-to-right!</b>), while <b>Late <code>B17+20+23</code></b> owns Clockmaker studio lighting &amp; props (<code>LumD 2.65×</code>).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2</small>How to Run the Winner in ComfyUI</h2>
 <ol>
-  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies).</li>
+  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies) — or drag any of the 4 ready-to-drop example workflows in <code>examples/dials/</code> (<code>dials_moss_turbo_unclamp_winner_4s.json</code>, <code>dials_moss_turbo_quality_graft_5s.json</code>, <code>dials_h3_turbo_unclamp_video_basins.json</code>, <code>dials_krea2_turbo_unclamp_micro_basins.json</code>) straight into ComfyUI!</li>
   <li><b>4-Step Daily Driver Winner (zero pre-pruning required):</b> Drop in <code>Turbo Unclamp (alpha)</code> (<code>MAIDialTurboUnclamp</code>), select any MOSS-Image 4-step Turbo LoRA (either the full <code>1.13 GB</code> file with <code>max_rank = 1</code>, <code>min_block = 21</code> on-the-fly, or a pre-pruned <code>1.83–4.47 MB</code> file), set <b><code>mean_clamp = 0.25</code></b> (or <code>0.00</code> on pure scenery for max pose spread), and sample at <code>4 steps · CFG 1.0 · euler / simple</code>.</li>
   <li><b>5-Step Quality Graft Winner:</b> On the same <code>MAIDialTurboUnclamp</code> node, set <code>graft_lora_name</code> to an <code>8-step Rank-4</code> LoRA with <code>graft_start_step = 3</code>, <code>graft_max_rank = 4</code>, and sample at <code>5 steps · CFG 1.0</code>.</li>
   <li><b>Fixed-Seed Permuter &amp; Auto-Spread:</b> Chain <code>Basin Dial Rack (alpha)</code> (<code>MAIDialBasinRack</code>) after <code>Turbo Unclamp</code> with a <code>.basin.safetensors</code> file in <code>models/loras/dials/basins/</code> — dial <code>permute_corner</code> (<code>0–7</code>) on a locked seed, or turn up <code>auto_spread_radius</code> for automatic per-seed variety.</li>
