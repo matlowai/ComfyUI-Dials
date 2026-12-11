@@ -1,5 +1,5 @@
 {
- "source_commit": "382f640bcc2cf45d0d7c6c6416a3a5997c9154fa",
+ "source_commit": "ee912d063ad04bf26e54ab451535a2bb32f56b7f",
  "files": [
   "blueprints/Dials - H3 + De-rope.json",
   "blueprints/Dials - Image.json",
@@ -8,6 +8,7 @@
   "dials/ROADMAP.md",
   "dials/__init__.py",
   "dials/analysis.py",
+  "dials/basins.py",
   "dials/blocks.py",
   "dials/core.py",
   "dials/docs/CURVE_EDITOR_UX.md",
@@ -85,6 +86,7 @@
   "dials/research/word_dials/README.md",
   "dials/routes.py",
   "dials/timecurve.py",
+  "dials/turbo_unclamp.py",
   "examples/dials/_archive/blueprints/Dials - Pika H3 + De-rope.json",
   "examples/dials/_archive/blueprints/Dials - Pika H3.json",
   "examples/dials/_archive/dials_simple_pika_derope.json",
@@ -109,6 +111,7 @@
   "examples/dials/dials_simple_pika_derope_kj_api.json",
   "examples/dials/dials_two_pictures_pika_derope.json",
   "examples/dials/dials_two_pictures_pika_derope_api.json",
+  "tests/test_dial_basins.py",
   "tests/test_dial_blocks.py",
   "tests/test_dial_combine.py",
   "tests/test_dial_editor.py",
@@ -125,10 +128,13 @@
   "tests/test_dial_rack.py",
   "tests/test_dial_rack_fingerprint.py",
   "tests/test_dial_timecurve.py",
+  "tests/test_dial_turbo_unclamp.py",
   "tests/test_dial_videos.py",
   "web/dial_rack.js",
+  "web/docs/MAIDialBasinRack.md",
   "web/docs/MAIDialMakeFromPictures.md",
   "web/docs/MAIDialRack.md",
+  "web/docs/MAIDialTurboUnclamp.md",
   "web/standalone/model_graph.js"
  ]
 }

@@ -38,7 +38,16 @@ import folder_paths  # noqa: E402
 import server  # noqa: E402
 
 LEGACY = {"DialsMakeDial", "DialsApplyDial", "DialsLoadDial", "DialsCombineDials", "DialsSaveDial"}
-RACK = {"MAIDialRack", "MAIDialHoldMap", "MAIDialMake", "MAIDialMakeFromPictures", "MAIDialMakeFromVideos", "MAIDialCombine"}
+RACK = {
+    "MAIDialRack",
+    "MAIDialHoldMap",
+    "MAIDialMake",
+    "MAIDialMakeFromPictures",
+    "MAIDialMakeFromVideos",
+    "MAIDialCombine",
+    "MAIDialTurboUnclamp",
+    "MAIDialBasinRack",
+}
 args = comfy.cli_args.args
 count = 0
 
