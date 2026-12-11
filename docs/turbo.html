@@ -442,6 +442,17 @@
 
 <div class="two-up">
   <div class="strip">
+    <img src="turbo/exp10_h3_8corners_clockmaker_vid.jpg" alt="Exp 10 DeTangle 463 KB zero-hook self-gating H3 Kohya Basin LoRAs" data-zoom="Exp 10: 463 KB DeTangle Compiled Zero-Hook H3 Kohya Basin LoRAs (53.6x quieter on Steps 3-4, SNR 51.15x!): Row 2 (all 4 steps, 0 HOOKS) is visually identical to explicit Steps 1-2 gating (Row 3) with PatD 41.06, lap 15.45, mot 8.17 — eliminating unreg Row 1's motion freeze.">
+    <p class="note"><b><code>463 KB</code> Zero-Hook H3 Video Basin LoRAs (<code>Exp 10</code>):</b> <code>DeTangle</code> silences Steps 3–4 by <b><code>53.6×</code></b> (held-out <code>cos = 1.000</code> on Steps 1–2). Row 2 (all 4 steps, <b>0 hooks!</b>) matches explicit gating (Row 3) pixel-for-pixel (<code>PatD 41.06 · lap 15.45 · mot 8.17</code>) without unreg Row 1's 14% motion freeze.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp10_h3_temporal_c0_vs_c7_clockmaker_vid.jpg" alt="Exp 10 DeTangle 0-hook H3 LoRAs temporal check c0 vs c7" data-zoom="Exp 10 Temporal Check (0 hooks, all 4 steps, s6001): Standalone 463 KB Kohya LoRAs swap lamps, outfits, and workshop lathes on the same seed while smoothly lifting the brass gear from f0 to f38.">
+    <p class="note"><b>Standard LoRA loader, full 39-frame motion:</b> <code>c0 (---)</code> vs <code>c7 (+++)</code> rendered with plain Kohya LoRA weights active on all 4 steps (zero runtime hooks) — crisp animation <code>f0 → f19 → f38</code>.</p>
+  </div>
+</div>
+
+<div class="two-up">
+  <div class="strip">
     <img src="turbo/exp8a_pika_knight_vid_seeds.jpg" alt="Pika H3 Flex 1956 MB pruned to 4-21 MB and zero-shot H3 basin Auto-Spread" data-zoom="Exp 8A: Pika H3 Flex (1,956 MB, 6-step, late PR=3.35) pruned on-the-fly to 21 MB Rank-4 B20-49 (93x smaller) runs 1.44x faster (6.28s vs 9.04s) while beating full on PatD & motion; zero-shot Exp 6C video basin Auto-Spread hits PatD 58.73.">
     <p class="note"><b>Pika H3 Flex (<code>1,956 MB → 21 MB</code>, <code>93×</code> smaller):</b> Matching Pika's measured <code>PR = 3.35</code> with <code>r4 B20–49</code> runs <b><code>1.44×</code> faster</b> (<code>6.28s</code> vs <code>9.04s</code>) while beating <code>1.96 GB</code> full on layout spread &amp; motion; zero-shot H3 video basin flips <code>s6001</code> into a sunlit pink-amber clearing.</p>
   </div>
