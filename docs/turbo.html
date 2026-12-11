@@ -513,6 +513,24 @@
   </div>
 </div>
 
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp16b_krea2_2d_grid_beach.jpg" alt="Exp 16B Live 4x4 2D Depth-Factorized Control Grid on Sunset Beach Woman" data-zoom="Exp 16B (13B Krea 2, locked seed s5001, 4 NFEs, 9.1 MB R1): Live 4x4 2D Camera x Lighting grid chaining Early-Mid B06+10+14 (Rows) -> Late B17+20+23 (Columns). Row 4 mirrors the entire Pacific beach & pier left-to-right across all 4 columns while Columns independently sweep subject pose, profile gaze, and sundress drape (DINO 12.11, +83% vs Late alone!).">
+    <p class="note"><b>Live 4×4 2D Camera × Pose Grid (<code>Beach · s5001</code>):</b> Chaining <code>Early B06–14</code> (Rows) → <code>Late B17–23</code> (Cols) hits <b><code>DINO 12.11</code> (<code>+83%</code> vs Late alone) · <code>PatD 27.86</code></b> — Row 4 holds the mirrored coastline across all 4 Columns while Columns independently turn her pose &amp; gaze.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp16b_krea2_2d_grid_clockmaker.jpg" alt="Exp 16B Live 4x4 2D Depth-Factorized Control Grid on 65-word Clockmaker" data-zoom="Exp 16B (13B Krea 2, locked seed s5001, 4 NFEs, 9.1 MB R1): Live 4x4 2D Framing x Lighting grid hits a new Krea 2 locked-seed record (DINO 20.93, lap 11.66). Columns sweep sunlit ivory (c0) -> golden (c1) -> chiaroscuro (c3) -> deep noir studio with wall frame (c7) identically in every row (Late Col LumD 10.85 = 3.5x Early Row)!">
+    <p class="note"><b>Live 4×4 2D Framing × Lighting Grid (<code>Clockmaker · s5001</code>):</b> New locked-seed record <b><code>DINO 20.93 · lap 11.66</code></b> — Columns sweep <code>sunlit ivory → golden → chiaroscuro → noir</code> identically across all 4 rows (<code>Col LumD 3.5× Row</code>) while Rows adjust framing &amp; workbench geometry.</p>
+  </div>
+</div>
+
+<h3>Five Independent DiT Families, One Universal Distillation Law (<code>Exp 16A</code>)</h3>
+<p>Running zero-sampling thin-QR spectral MI across two more architectures — <b>Wan 14B</b> (<code>2.50 GB</code> Rank-256 LightX2V, 40 blocks) and <b>Qwen-Image</b> (<code>1.70 GB</code> Rank-64 60-block dual-stream MMDiT Lightning 4-step vs 8-step) — confirms the exact same late-block low-rank &amp; modality-selective collapse law across <b>all 5 independent DiT families</b>: Wan 14B plunges <code>3.0×</code> to its flat low-rank floor right at ReDiverse's published <code>B28</code> (<code>72%</code> depth), and Qwen-Image plunges into literal Rank 1 (<b><code>4s late PR = 1.27, E@r1 = 90.5%</code></b> vs <code>8s PR = 1.91</code>) with <b><code>7.5×</code> image-stream dominance peaking at <code>B51</code> (<code>86%</code> depth)</b> — aligning with MOSS (<code>81%</code>), Krea 2 (<code>82%</code>), and MiniMax-H3 (<code>88%</code>)!</p>
+<div class="strip">
+  <img src="turbo/exp16a_five_family_mi.png" alt="Exp 16A Five-Architecture Universal MI across Wan 14B and Qwen-Image 60-Block MMDiT" data-zoom="Exp 16A (9.4s GPU thin-QR MI): Left — Wan 14B Rank-256 LightX2V plunges 3x (cross_attn 4.4x) to its floor right at ReDiverse's Wan b*=28. Middle — Qwen-Image 60-block MMDiT plunges across B20-35 into literal Rank 1 (4s late PR=1.27, E@r1=90.5% vs 8s PR=1.91). Right — Qwen-Image 4s image-stream ||dW||_F explodes to 5.0 at B51 (86% depth) vs text-stream 0.65 (7.5x selectivity!).">
+  <p class="note"><b>Universal 5-Family Collapse Law:</b> <code>Wan 14B</code> (left, floor right at ReDiverse <code>B28</code>), <code>Qwen-Image 60-blk 4s vs 8s</code> (middle, <code>PR = 1.27</code>, <code>90.5%</code> Rank-1 energy), and <code>Qwen-Image</code> <code>7.5×</code> image-stream peak at <code>B51</code> (<code>86%</code> depth, right).</p>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2</small>How to Run the Winner in ComfyUI</h2>
 <ol>
