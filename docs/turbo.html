@@ -486,8 +486,19 @@
   </div>
 </div>
 
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp13_krea2_synergy_seeds_clockmaker.jpg" alt="Exp 13 Krea 2 Chained MAIDialTurboUnclamp -> MAIDialBasinRack Cross-Seed Synergy" data-zoom="Exp 13 (Live shipped ComfyUI nodes chained on 13B Krea 2, 4 NFEs): Chaining 31 MB R4 (M=0.25) -> BasinRack Auto-Spread hits PatD 48.15 / LumD 44.36 (+184% vs 26 GB full Turbo, opening a sunlit side window on s5004!), while 9.1 MB R1 -> BasinRack hits highest overall DINO 19.75 (clockmaker 26.47) & sharpest lap 14.82.">
+    <p class="note"><b>Chained <code>TurboUnclamp → BasinRack</code> Synergy (<code>Exp 13</code>, live shipped nodes):</b> Unclamping <code>M=0.25</code> before <code>MAIDialBasinRack</code> hits <b><code>PatD 43.55 · LumD 30.87</code></b> (<code>+184%</code> over <code>26 GB</code> full Turbo; watch <code>s5004</code> open a sunlit left window!), while <b><code>9.1 MB</code> R1 → Basin</b> hits top <b><code>DINO 19.75</code></b> &amp; sharpest <code>lap 14.82</code>.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp13_krea2_synergy_8corners_clockmaker.jpg" alt="Exp 13 Fixed-Seed s5001 2^3=8 Corner Ablation proving M=1 suppresses external basin steering" data-zoom="Exp 13 Fixed-Seed s5001 8-Corner Ablation (exact same krea2_b17_20_23 basin file): Dropping M=1.0 -> 0.25 jumps Clockmaker 8-corner DINO +43% (13.10 -> 18.67), and 9.1 MB R1 matches it (DINO 18.33, PatD 28.52, lap 15.00) — proving M=1.0 actively suppresses external steering too.">
+    <p class="note"><b>Proof <code>M=1.0</code> suppresses steering too (<code>s5001</code> 8-corners):</b> On the exact same basin file &amp; locked seed, dropping <code>M=1.0 → 0.25</code> boosts Clockmaker 8-corner <code>DINO</code> <b><code>+43%</code></b> (<code>13.10 → 18.67</code>); <b><code>9.1 MB</code> R1</b> matches at <code>DINO 18.33 · PatD 28.52</code>.</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
-<h2 id="howto"><small>ready today</small>How to Run the Winner in ComfyUI</h2>
+<h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2</small>How to Run the Winner in ComfyUI</h2>
 <ol>
   <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies).</li>
   <li><b>4-Step Daily Driver Winner (zero pre-pruning required):</b> Drop in <code>Turbo Unclamp (alpha)</code> (<code>MAIDialTurboUnclamp</code>), select any MOSS-Image 4-step Turbo LoRA (either the full <code>1.13 GB</code> file with <code>max_rank = 1</code>, <code>min_block = 21</code> on-the-fly, or a pre-pruned <code>1.83–4.47 MB</code> file), set <b><code>mean_clamp = 0.25</code></b> (or <code>0.00</code> on pure scenery for max pose spread), and sample at <code>4 steps · CFG 1.0 · euler / simple</code>.</li>
