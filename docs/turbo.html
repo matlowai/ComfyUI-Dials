@@ -531,6 +531,19 @@
   <p class="note"><b>Universal 5-Family Collapse Law:</b> <code>Wan 14B</code> (left, floor right at ReDiverse <code>B28</code>), <code>Qwen-Image 60-blk 4s vs 8s</code> (middle, <code>PR = 1.27</code>, <code>90.5%</code> Rank-1 energy), and <code>Qwen-Image</code> <code>7.5×</code> image-stream peak at <code>B51</code> (<code>86%</code> depth, right).</p>
 </div>
 
+<h3>20-Prompt Unseen Out-of-Distribution Proof: Zero <code>CLIP-ViT-L/14</code> Alignment Drop (<code>Exp 17</code>, 440 Renders)</h3>
+<p>Does restoring diversity hurt prompt adherence like black-box backprop methods (ReDiverse-FT)? Across <b>20 completely unseen OOD prompts</b> (zero calibration overlap — portraits, wildlife, typography, architecture, action, interiors; <code>440</code> <code>1024×1024</code> renders with 95% bootstrap CIs), <b><code>1.83 MB</code> R1 + <code>M=0.25</code></b> (<code>0.98 s/img</code>, <code>1.82×</code> faster) closes <b><code>82%</code> of the entire DINOv2 diversity gap to the 25-step Teacher</b> (<code>10.13 → 14.09</code> vs <code>14.97</code>) with <b><code>ΔCLIP = -0.02</code> (<code>30.04</code> vs <code>30.06</code> full — literally zero alignment drop!)</b>, while <b><code>5-Step Quality Graft</code></b> (<code>1.61 s/img</code>) jumps sharpness <b><code>+26%</code></b> (<code>lap 17.34</code> vs <code>13.79</code>) with zero anatomy flaws (honest eyeball check also caught a rare double-head at <code>M=0.00</code> on <code>botanist_greenhouse</code>, confirming why <code>M=0.25</code> is the safe default!).</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp17_unseen20_pareto.png" alt="Exp 17 20-Prompt Unseen OOD Pareto Frontier (CLIP-ViT-L/14 vs DINOv2 Diversity and Sharpness)" data-zoom="Exp 17 (20 Unseen OOD Prompts, 440 renders, 95% bootstrap CIs): Left — 1.83 MB R1 M=0.25 and 4.47 MB M=0.00 close 82%-89% of the diversity gap to the 25-step Teacher along a dead-flat CLIP-ViT-L/14 prompt-alignment line (30.04-30.10 vs 30.06 full). Right — 5-Step Quality Graft jumps both right (PatD 47.2) and up (+26% sharpness, lap 17.34) while staying faster than 4-step full.">
+    <p class="note"><b>20-Prompt OOD Pareto Frontier (<code>CLIP-ViT-L/14</code> + <code>DINOv2</code>):</b> Closes <b><code>82%–89%</code> of the Teacher diversity gap</b> on a flat <code>CLIPScore</code> line (<code>Δ = -0.02</code>) while <code>5s Graft</code> jumps <code>+26%</code> sharper.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp17_unseen6_showcase_s9101.jpg" alt="Exp 17 Six Unseen OOD Prompts Eyeball Verification (s9101)" data-zoom="Exp 17 Unseen OOD Prompts (Seed s9101): Row 2 (1.83 MB R1 M=0.25, 0.98s) & Row 5 (5s Graft, 1.61s) nail crisp BOULANGERIE 1924 & NEW ORLEANS lettering, Victorian conservatory, molten glassblower sparks, frosted red fox, and sunlit vinyl loft with zero anatomy errors.">
+    <p class="note"><b>6 Unseen OOD Prompts (<code>s9101</code>):</b> Crisp <code>BOULANGERIE 1924</code> &amp; <code>NEW ORLEANS</code> lettering, clean hands &amp; wildlife at <code>0.98 s/img</code> (Row 2) and <code>1.61 s/img</code> (Row 5).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2</small>How to Run the Winner in ComfyUI</h2>
 <ol>
