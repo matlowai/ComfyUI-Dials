@@ -4,7 +4,7 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `18dec79ce5d05e14de9235f49ec193e2b79ba3f1` (2026-12-11T13:04:38-05:00 Add 4th-family Ideogram 4.6 support and (native_base) graft to TurboUnclamp & BasinRack)
+- commit: `51f2207858fe8206805cc680ed81cea2e4c02445` (2026-12-11T13:37:49-05:00 dials: add live-verified Ideogram 4.6 5s Native Graft + 2D Basins workflow pair)
 - MAINodes version at that commit: 1.2.11
 - synced: 2026-12-11
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
@@ -17,13 +17,13 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
 | dials package (Python) | 12 | 209761 |
 | dials research notes | 65 | 322191 |
-| example workflows | 32 | 1215404 |
+| example workflows | 34 | 1232158 |
 | blueprints | 2 | 153412 |
 | tests | 19 | 206452 |
 | rack web file | 1 | 135143 |
 | node help pages | 4 | 16190 |
 | generated | 1 | 8560 |
-| **total** | 143 | 2589448 |
+| **total** | 145 | 2606202 |
 
 The full list is in `tools/sync_manifest.json`.
 
