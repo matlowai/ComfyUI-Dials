@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turbo Unclamp &amp; Micro-LoRA Basins · ComfyUI-Dials</title>
+<meta name="description" content="Shrinking 1.13 GB–1.87 GB Turbo LoRAs down to 1.83–4.47 MB Rank-1 circuits, fixing Turbo clone collapse with one scalar on Step 1, and navigating fixed-seed local minima in ComfyUI.">
+<meta property="og:title" content="Turbo Unclamp &amp; Micro-LoRA Basins · 621× smaller, 1.87× faster, free from clone collapse">
+<meta property="og:description" content="Eyeball-verified sunset beach showdown, 2³ AdaLN causal truth table, 265 KB self-gating zero-hook Basin LoRAs, and cross-architecture MiniMax-H3 video proof.">
+<meta property="og:image" content="https://matlowai.github.io/ComfyUI-Dials/turbo/og_turbo_beach.jpg">
+<style>
+  :root {
+    --bg: #0e0f13; --panel: #171920; --panel-2: #1d2029; --line: #25262c;
+    --fg: #f2f2f0; --muted: #9a9ba0;
+    --gold: #ffc145; --gold-dim: rgba(255, 193, 69, 0.14);
+    --blue: #4f8ff7; --blue-dim: rgba(79, 143, 247, 0.14);
+    --green: #4fd18b; --warn: #f08a4b;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding-block: 0 72px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header { padding: 48px 0 16px; }
+  h1 { font-size: clamp(36px, 7vw, 66px); line-height: 1.04; margin: 0 0 12px; letter-spacing: -0.025em; }
+  .tag { color: var(--gold); font-size: clamp(18px, 2.6vw, 22px); margin: 0 0 16px; font-weight: 500; }
+  h2 { font-size: 28px; margin: 56px 0 10px; text-wrap: balance; }
+  h2 small { display: block; font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }
+  h3 { font-size: 20px; margin: 28px 0 8px; color: var(--gold); }
+  p { margin: 0 0 14px; max-width: 78ch; }
+  a { color: var(--blue); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; margin: 8px 0 4px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel);
+         color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--gold); color: #141519; border-color: var(--gold); }
+  .btn:hover { border-color: var(--gold); }
+  .btn:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* Winner cards */
+  .winners { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 18px 0 16px; }
+  .winner-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; position: relative; }
+  .winner-card.gold { border-color: var(--gold); background: linear-gradient(180deg, rgba(255,193,69,0.09), rgba(23,25,32,1) 52%); }
+  .winner-card.blue { border-color: var(--blue); background: linear-gradient(180deg, rgba(79,143,247,0.09), rgba(23,25,32,1) 52%); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+           padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .badge.gold { background: var(--gold); color: #141519; }
+  .badge.blue { background: var(--blue); color: #0e0f13; }
+  .badge.muted { background: #262934; color: var(--fg); }
+  .winner-card h3 { margin: 2px 0 6px; font-size: 19px; color: var(--fg); }
+  .winner-card p { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pill { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 3px 8px;
+          border-radius: 7px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
+  .pill.hi { border-color: var(--gold); color: var(--gold); }
+
+  .callout { background: var(--panel); border-left: 3px solid var(--warn); border-radius: 0 12px 12px 0;
+             padding: 14px 18px; margin: 16px 0 24px; font-size: 15px; }
+  .callout b { color: var(--warn); }
+  .callout ul { margin: 8px 0 0; padding-left: 20px; }
+  .callout li { margin-bottom: 5px; }
+
+  /* Interactive explorer */
+  .explorer { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 16px 0 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer;
+         padding: 7px 12px; border-radius: 9px; font: 600 13.5px/1.3 system-ui, sans-serif; transition: border-color .15s, background .15s; }
+  .tab:hover { border-color: var(--gold); }
+  .tab.active { background: var(--gold); color: #141519; border-color: var(--gold); }
+  .tab.active-b { background: var(--blue); color: #0e0f13; border-color: var(--blue); }
+  .tab .star { color: var(--gold); margin-left: 4px; }
+  .tab.active .star { color: #141519; }
+
+  .arm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px;
+              margin: 8px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .arm-title { font-weight: 700; font-size: 16px; }
+  .arm-metrics { display: flex; flex-wrap: wrap; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--muted); }
+  .arm-metrics span b { color: var(--fg); }
+  .arm-note { font-size: 14.5px; color: var(--muted); margin: 0 0 12px; max-width: none; }
+  .arm-note strong { color: var(--fg); }
+
+  .seed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .corner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 780px) {
+    .seed-grid, .corner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tile { margin: 0; position: relative; cursor: zoom-in; }
+  .tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 9px; border: 1px solid var(--line); }
+  .tile img:hover { border-color: var(--gold); }
+  .tile figcaption { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                     display: flex; justify-content: space-between; }
+
+  .compare-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .compare-bar label { font-size: 14px; font-weight: 600; color: var(--blue); }
+  .compare-bar select { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px;
+                        padding: 6px 10px; font: 14px system-ui, sans-serif; }
+
+  /* Generic strips & tables matching moss.html / index.html */
+  .strip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 14px 0; }
+  .strip img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; }
+  .strip .note { color: var(--muted); font-size: 14px; margin: 8px 0 0; max-width: none; }
+  .two-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin: 14px 0; }
+  .two-up .strip { margin: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
+  td { font-variant-numeric: tabular-nums; }
+  tr.win-row { background: rgba(255, 193, 69, 0.07); }
+  tr.win-row-b { background: rgba(79, 143, 247, 0.07); }
+  td.hi { color: var(--gold); font-weight: 700; }
+  td.hi-b { color: var(--blue); font-weight: 700; }
+  td.bad { color: var(--warn); }
+
+  details.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  details.box summary { cursor: pointer; font-weight: 600; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 13px 15px; overflow-x: auto;
+        font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 10px 0 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: rgba(255,255,255,0.06);
+         padding: 1px 5px; border-radius: 5px; }
+  pre code { background: none; padding: 0; }
+  .small { font-size: 14px; color: var(--muted); }
+  ul li, ol li { margin-bottom: 6px; max-width: 78ch; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 56px; padding-top: 20px; }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; background: rgba(8, 9, 12, 0.92); display: none; align-items: center; justify-content: center;
+        flex-direction: column; padding: 20px; z-index: 9999; cursor: zoom-out; }
+  .lb.open { display: flex; }
+  .lb img { max-width: min(94vw, 1400px); max-height: 84vh; border-radius: 10px; border: 1px solid var(--line); object-fit: contain; }
+  .lb-cap { color: var(--fg); font-size: 14.5px; margin-top: 10px; text-align: center; max-width: 82ch; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Turbo Unclamp &amp; Micro-LoRA Basins</h1>
+  <p class="tag">621× smaller (1,134 MB → 1.83 MB), 1.87× faster, and free from clone collapse — one scalar on Step 1.</p>
+  <p>Why does a <b>1.13 GB</b> 4-step Turbo LoRA survive blind SVD down to <b>1.83–4.47 MB</b> without retraining, and why does it lock every seed into the same stiff pose?
+    Weight-space inspection on <b>MOSS-Image-SFT</b> and <b>MiniMax-H3</b> found the exact answer: late-block Rank-1 Turbo adapters act as Step-1 AdaLN amplifiers, and <b>one single spatial-mean scalar <code>M</code> per layer</b> drives 100% of mode collapse. Dialing <code>M</code> down inside ComfyUI breaks clones zero-shot at <b>4 NFEs</b> — faster and sharper than the 1.13 GB original.</p>
+  <div class="buttons">
+    <a class="btn primary" href="#winners">See the Winner</a>
+    <a class="btn" href="#beach">Sunset Beach Explorer</a>
+    <a class="btn" href="#corners">Fixed-Seed 2³ Permuter</a>
+    <a class="btn" href="#truth">1-Scalar Proof</a>
+    <a class="btn" href="#comfy">ComfyUI Nodes &amp; 265 KB LoRAs</a>
+    <a class="btn" href="#h3">MiniMax-H3 Video</a>
+    <a class="btn" href="moss.html">MOSS Dials</a>
+    <a class="btn" href="index.html">Dials Home</a>
+  </div>
+  <nav>
+    <a href="#winners">Verdict</a>
+    <a href="#beach">Sunset Beach Showdown</a>
+    <a href="#corners">Fixed-Seed Corners</a>
+    <a href="#truth">2³ AdaLN Truth Table</a>
+    <a href="#comfy">Nodes &amp; Zero-Hook LoRAs</a>
+    <a href="#h3">Cross-Arch H3 Video</a>
+    <a href="#howto">How to Run</a>
+  </nav>
+</header>
+
+<h2 id="winners"><small>eyeball-verified verdict</small>Pointing straight at the Winner</h2>
+<p>Metrics alone can lie (a blurry or text-leaking arm can score high diversity). Every recommendation below was judged <b>by eye at 1024×1024</b> across an obligatory hyper-detailed 89-word sunset beach portrait, a 65-word clockmaker studio, chalkboard typography, armored knights, portraits, and 39-frame H3 video.</p>
+
+<div class="winners">
+  <div class="winner-card gold">
+    <span class="badge gold">★ 4-Step Daily Driver Winner</span>
+    <h3>1.83–4.47 MB Micro Rank-1 + <code>mean_clamp = 0.25</code></h3>
+    <p><b>Best speed, size, and zero-shot variety.</b> Prune the 1,134 MB 4-step Turbo LoRA to late-block Rank 1 (<code>B21–41</code> FP32 <b>4.47 MB</b> or <code>B25–41</code> BF16 <b>1.83 MB</b>) and dial Step-1 <code>mean_clamp = 0.25</code> in <code>MAIDialTurboUnclamp</code>. Turns rigid center-bolted clones into candid natural motion with zero calibration and zero extra steps.</p>
+    <div class="stats-row">
+      <span class="pill hi">1.83 MB (621× smaller)</span>
+      <span class="pill hi">1.02–1.10 s/img (1.87× faster)</span>
+      <span class="pill">4 NFEs · CFG 1</span>
+      <span class="pill hi">lap 8.09 vs 6.53 full (+24%)</span>
+    </div>
+  </div>
+
+  <div class="winner-card blue">
+    <span class="badge blue">★ Overall Quality + Diversity Winner</span>
+    <h3>5-Step Quality Graft (<code>4.47 MB R1 M=0.25 → 8s R4</code>)</h3>
+    <p><b>Best micro-detail while STILL faster than vanilla 4-step Full Turbo.</b> Runs unclamped <code>4.47 MB</code> 4-step Rank 1 on Steps 1–2 to unlock layout and pose, then grafts an <code>8-step Rank-4</code> LoRA onto Steps 3–5 to finish fine fabric, pier pilings, birds, and skin texture — cleanest DeBand score of all unclamped arms.</p>
+    <div class="stats-row">
+      <span class="pill hi">1.68 s/img (vs 1.91s 4s full!)</span>
+      <span class="pill">5 NFEs (5.4× faster than teacher)</span>
+      <span class="pill hi">Cleanest band 1.113</span>
+      <span class="pill">Q1 DINO 21.13 · lap 11.79</span>
+    </div>
+  </div>
+
+  <div class="winner-card">
+    <span class="badge muted">★ Zero-Hook Fixed-Seed Navigation</span>
+    <h3>265 KB DeTangle Kohya LoRAs / 1.15 MB Basin Rack</h3>
+    <p>Want to hold <b>one seed fixed</b> and step cleanly across <code>2³ = 8</code> local minima? Closed-form <code>DeTangle</code> refitting compiles self-gating Step-1 Kohya LoRAs (<b>265 KB each</b>, silenced 5–10× on Steps 2–4, zero hooks) — or use <code>MAIDialBasinRack</code> with <code>1.15 MB</code> Cross-Turbo PCA basins + <code>Auto-Spread</code>.</p>
+    <div class="stats-row">
+      <span class="pill">265 KB × 3 Kohya .safetensors</span>
+      <span class="pill">0 activation hooks</span>
+      <span class="pill">clockmaker LumD 68.54</span>
+    </div>
+  </div>
+</div>
+
+<div class="callout">
+  <b>Honest eyeball notes (what numbers alone miss):</b>
+  <ul>
+    <li><b><code>M = 0.00</code> vs <code>M = 0.25</code>:</b> On scenic photography without background text (like the sunset beach below), dialing all the way to <code>mean_clamp = 0.00</code> unlocks even wilder candid poses (sideways splashing stride on <code>s5002</code>, profile horizon glance on <code>s5004</code>, <code>PatD 43.64</code>, closest to 25-step Teacher) with <b>zero anatomy defects</b>. We still recommend <b><code>0.25</code> as the safe default</b> because <code>0.00</code> showed faint window-lettering leakage on one glass-heavy <code>cat_cafe</code> seed.</li>
+    <li><b>25-Step Base Teacher (<code>9.01 s/img</code>, 50 NFEs) still owns true 35mm film grain:</b> None of the 4- or 5-step arms replicate 25-step organic film grain (<code>lap 18.04</code>) or huge macro horizon shifts (<code>PatD 49.01</code>). Unclamped Micro-R1 recovers most of the pose and compositional freedom at <b>8.2×–8.8× lower latency</b>, while <code>5-Step Graft</code> fixes background pier/gull artifacts at <code>1.68 s/img</code>.</li>
+    <li><b>Fixed-seed basins vs dense prompts:</b> When an 89-word prompt pins down every background landmark on a single seed (<code>s5001</code>), fixed-seed <code>2³</code> basin corners make tasteful <em>micro-basin</em> moves (pier span, headland cliff mass, sunset violet-vs-amber sky, foot splash — <code>PatD 13.9–18.9</code>) rather than wholesale camera jumps; on open studio scenes (<code>clockmaker</code>) they swing much wider (<code>LumD 68.5</code>).</li>
+  </ul>
+</div>
+
+<!-- ====================================================================== -->
+<h2 id="beach"><small>the obligatory stress test · 1024×1024 · 89-word scene</small>Sunset Beach Woman Showdown</h2>
+<p>Hyper-detailed prompts are Turbo's kryptonite: the more landmarks you specify (wooden pier, sea stacks, white lighthouse, kelp, driftwood, sailboats, sundress, footprints), the harder vanilla DMD Turbo clamps every seed into one rigid postcard minimum. Compare any two arms live below across the exact same four seeds (<code>s5001–s5004</code>), and click any image to inspect full-size.</p>
+
+<div class="explorer" id="beach-explorer">
+  <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin-bottom:6px;">Row A — Primary View (click any arm)</div>
+  <div class="tabs" id="tabs-a"></div>
+
+  <div class="arm-head">
+    <div class="arm-title" id="title-a"></div>
+    <div class="arm-metrics" id="metrics-a"></div>
+  </div>
+  <p class="arm-note" id="note-a"></p>
+  <div class="seed-grid" id="grid-a"></div>
+
+  <div class="compare-bar">
+    <label for="select-b">Row B — Direct Comparison Against:</label>
+    <select id="select-b"></select>
+    <span class="small" style="margin:0;">Same 4 seeds (<code>s5001–s5004</code>) lined up directly underneath for instant pose &amp; detail comparison.</span>
+  </div>
+  <div class="arm-head" style="margin-top:10px;">
+    <div class="arm-title" id="title-b" style="color:var(--blue);"></div>
+    <div class="arm-metrics" id="metrics-b"></div>
+  </div>
+  <p class="arm-note" id="note-b"></p>
+  <div class="seed-grid" id="grid-b"></div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Arm (MOSS-Image-SFT-DeBand · 1024×1024 · euler/simple)</th>
+        <th>LoRA Size</th>
+        <th>NFEs</th>
+        <th>s/img ↓</th>
+        <th>DINO Div ↑</th>
+        <th>Patch Layout ↑</th>
+        <th>Lum Div ↑</th>
+        <th>Sharp (lap) ↑</th>
+        <th>DeBand ↓</th>
+        <th>vs Teacher ↓</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>25-step Base Teacher (CFG 3.0)</td>
+        <td>0 MB (base)</td><td>50</td><td>9.01 s</td><td>11.33</td><td>49.01</td><td>36.23</td><td>18.04</td><td>1.249</td><td>0.00</td>
+      </tr>
+      <tr>
+        <td>1,134 MB Full Turbo (4s, <code>M=1.0</code>)</td>
+        <td>1,134 MB</td><td>4</td><td>1.91 s</td><td>13.25</td><td class="bad">32.77</td><td>18.55</td><td class="bad">6.53</td><td>1.136</td><td class="bad">12.78</td>
+      </tr>
+      <tr>
+        <td>4.47 MB Micro R1 B21–41 (4s, <code>M=1.0</code>)</td>
+        <td>4.47 MB</td><td>4</td><td>1.09 s</td><td class="bad">7.98</td><td class="bad">32.97</td><td>18.13</td><td>6.93</td><td>1.098</td><td>9.35</td>
+      </tr>
+      <tr class="win-row">
+        <td><b>★ 1.83 MB BF16 R1 B25–41 + <code>M=0.25</code> (4s)</b></td>
+        <td class="hi">1.83 MB (621×)</td><td>4</td><td class="hi">1.02 s</td><td>13.36</td><td class="hi">40.07</td><td>16.72</td><td class="hi">8.09</td><td>1.230</td><td>10.18</td>
+      </tr>
+      <tr class="win-row">
+        <td><b>★ 4.47 MB Micro R1 B21–41 + <code>M=0.25</code> (4s)</b></td>
+        <td class="hi">4.47 MB (254×)</td><td>4</td><td class="hi">1.10 s</td><td class="hi">15.00</td><td class="hi">39.97</td><td>15.22</td><td>7.78</td><td>1.226</td><td>9.35</td>
+      </tr>
+      <tr>
+        <td>4.47 MB Micro R1 B21–41 + <code>M=0.00</code> (4s)</td>
+        <td>4.47 MB</td><td>4</td><td>1.09 s</td><td>12.89</td><td class="hi">43.64</td><td class="hi">18.91</td><td>7.66</td><td>1.153</td><td class="hi">9.20</td>
+      </tr>
+      <tr>
+        <td>4.47 MB R1 <code>M=0.25</code> + Basin Auto-Spread (4s)</td>
+        <td>4.47 MB + 4.8 MB</td><td>4</td><td>1.09 s</td><td>13.76</td><td>41.20</td><td>18.59</td><td>7.61</td><td>1.189</td><td>12.37</td>
+      </tr>
+      <tr class="win-row-b">
+        <td><b>★ 5-Step Quality Graft (<code>4.47 MB R1 M=0.25 → 8s R4</code>)</b></td>
+        <td class="hi-b">4.47 MB + R4</td><td>5</td><td class="hi-b">1.68 s</td><td>11.66</td><td class="hi-b">40.45</td><td>18.13</td><td>7.73</td><td class="hi-b">1.113</td><td>9.55</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="box">
+  <summary>Exact 89-word Sunset Beach prompt &amp; full 8×4 side-by-side contact sheet</summary>
+  <pre>A candid 35mm photograph of a pretty young woman in her mid-twenties with windswept chestnut hair, wearing a lightweight cream linen sundress, walking barefoot along the wet shoreline of a wide Pacific beach at golden sunset. Behind her, a weathered wooden fishing pier stretches into rolling turquoise surf, dramatic sea stacks and distant coastal cliffs glow amber in the low sun, seabirds wheel above frothy tide lines strewn with kelp and driftwood, a small white lighthouse sits on the far headland, sailboats dot the violet-orange horizon, and warm sunset light catches sea spray and footprints in the damp sand, 50mm lens, natural film grain, shallow depth of field.</pre>
+  <p class="small" style="margin-top:8px;">Negative prompt (CFG 3.0 teacher only): <code>worst quality, bad anatomy, watermark, jpeg artifact</code>. Every 4-step and 5-step arm runs at <code>CFG = 1.0</code>, <code>euler / simple</code>, via live <code>MAIDialTurboUnclamp</code> and <code>MAIDialBasinRack</code> on <code>moss_image_sft_deband_int8_convrot</code>.</p>
+  <div class="strip" style="margin-top:12px;">
+    <img src="turbo/beach_seeds_compare.jpg" alt="All 8 Sunset Beach Woman arms across 4 seeds side by side" data-zoom="All 8 Sunset Beach Woman arms across seeds s5001–s5004 (1024×1024).">
+    <p class="note">Full 8×4 showdown contact sheet (click to zoom). Compare Row 2 (1,134 MB Full Turbo: bolted dead-center clone) against Rows 4–6 (1.83–4.47 MB Micro R1 + M=0.25/0.00) and Row 8 (5-Step Quality Graft).</p>
+  </div>
+</details>
+
+<!-- ====================================================================== -->
+<h2 id="corners"><small>same seed (s5001) · 4 NFEs · 2³ = 8 local minima</small>Fixed-Seed Basin Permuter</h2>
+<p>What if you like a seed's overall composition, and want to hop deterministically between <b>8 nearby local minima</b> without rolling random seeds? Toggle between our two compiled basin engines below on locked seed <code>s5001</code> at 4 NFEs (stacked on top of <code>4.47 MB R1 + M=0.25</code>).</p>
+
+<div class="explorer">
+  <div class="tabs" id="corner-tabs"></div>
+  <div class="arm-head">
+    <div class="arm-title" id="corner-title"></div>
+    <div class="arm-metrics" id="corner-metrics"></div>
+  </div>
+  <p class="arm-note" id="corner-note"></p>
+  <div class="corner-grid" id="corner-grid"></div>
+</div>
+
+<!-- ====================================================================== -->
+<h2 id="truth"><small>mechanistic interpretability · zero sampling → causal proof</small>Why One Scalar Breaks Turbo Clone Collapse</h2>
+<p>Before touching a single GPU sampler, spectral SVD analysis across <b>15 independent MOSS Turbo LoRAs</b> (3-, 4-, and 8-step; warm-started and independent eDMD+LADD runs) uncovered a remarkably simple circuit:</p>
+<ul>
+  <li><b>Universal late-block Rank-1 plunge:</b> Early blocks <code>B00–17</code> are near-random noise (cross-adapter <code>cos = 0.04</code>). Past <code>B23–25</code>, every Turbo LoRA collapses to <b>Rank 1</b> (<code>E@r1 = 0.75–0.95</code>) and shares the same steering subspace (<code>cos(v1) = 0.97–1.00</code> between 8-step, 4-step, and 3-step!).</li>
+  <li><b>Step-1 AdaLN lock-on predicts the collapsed block with zero sampling:</b> Each late layer's Rank-1 input vector <code>v1</code> aligns sharply with MOSS's AdaLN timestep modulation <code>shift(σ)</code> right at <code>σ → 1.0</code>, peaking analytically at <b><code>B34</code> (81% depth)</b> — the exact empirical Participation-Ratio cliff block.</li>
+  <li><b>FFN-only causality:</b> Pruning <code>B00–24</code> leaves <b><code>1.83 MB</code> BF16</b> (621× smaller) indistinguishable from 1.13 GB; keeping <em>only</em> late FFN weights (<code>1.01 MB</code> BF16, 1,125× smaller) still renders sharp 4-step images, while Attention-only melts into mush.</li>
+  <li><b>The <code>h = S + M + D</code> Smoking Gun:</b> On Step 1, split the normalized input entering each late Rank-1 layer into three additive pieces: <code>S</code> (AdaLN shift vector), <code>M</code> (one spatial-mean scalar averaged across all image tokens), and <code>D</code> (per-token spatial deviations). Testing all <b><code>2³ = 8</code></b> boolean combinations proves <b><code>M</code> alone is 100% necessary and sufficient for Turbo mode collapse</b>!</li>
+</ul>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp4a_block_profiles.png" alt="MOSS weight-space spectral profiles across 42 blocks" data-zoom="Exp 4A: Universal late-block Rank-1 collapse (B23–41) across 3-, 4-, and 8-step MOSS Turbo LoRAs.">
+    <p class="note"><b>Weight-space MI (0 sampling):</b> Every MOSS Turbo LoRA plunges to Rank 1 past <code>B23</code> while its analytical Step-1 AdaLN kick peaks right at <code>B34</code>.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp4a_adaln_curves.png" alt="MOSS AdaLN cosine alignment vs sigma" data-zoom="Exp 4A: |cos(v1, shift(sigma))| spikes sharply as sigma -> 1.0, proving late Rank-1 Turbo layers act as Step-1 timestep detectors.">
+    <p class="note"><b>Step-1 AdaLN detector:</b> Late Rank-1 right singular vectors lock onto MOSS's <code>shift(σ)</code> specifically at <code>σ → 1.0</code> (Step 1).</p>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th><code>S</code> (AdaLN Shift)</th><th><code>M</code> (1 Mean Scalar)</th><th><code>D</code> (Per-Token Dev)</th>
+        <th>s/img</th><th>DINO ↑</th><th>Patch Div ↑</th><th>Lum Div ↑</th><th><code>knight</code> ↑</th><th><code>clockmaker</code> ↑</th><th><code>cafe_sign</code> ↑</th><th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="bad"><b>1</b></td><td>1</td><td>1.44 s</td><td>11.97</td><td>41.61</td><td>26.64</td><td class="bad">2.8</td><td>10.9</td><td>11.6</td><td class="bad">COLLAPSED (exact baseline, rel L2 = 0)</td></tr>
+      <tr><td>0</td><td class="bad"><b>1</b></td><td>1</td><td>1.49 s</td><td>11.35</td><td>42.23</td><td>27.68</td><td class="bad">2.6</td><td>11.3</td><td>10.9</td><td class="bad">COLLAPSED</td></tr>
+      <tr><td>1</td><td class="bad"><b>1</b></td><td>0</td><td>1.48 s</td><td>11.77</td><td>41.61</td><td>26.64</td><td class="bad">2.8</td><td>10.8</td><td>11.2</td><td class="bad">COLLAPSED</td></tr>
+      <tr><td>0</td><td class="bad"><b>1</b></td><td>0</td><td>1.50 s</td><td>12.56</td><td>41.65</td><td>27.14</td><td class="bad">2.7</td><td>12.9</td><td>13.7</td><td class="bad">COLLAPSED (M alone is sufficient!)</td></tr>
+      <tr class="win-row"><td>1</td><td class="hi"><b>0</b></td><td>1</td><td>1.49 s</td><td class="hi">16.79</td><td class="hi">53.57</td><td class="hi">48.33</td><td class="hi">8.5</td><td class="hi">18.1</td><td class="hi">20.1</td><td class="hi">LIBERATED — zeroing ONLY scalar M!</td></tr>
+      <tr><td>1</td><td class="hi"><b>0.25</b></td><td>1</td><td>1.45 s</td><td>13.64</td><td>50.33</td><td>39.06</td><td>5.6</td><td>13.2</td><td>17.1</td><td class="hi">Continuous dial sweet spot (lap 13.0, band 1.09)</td></tr>
+      <tr><td>0</td><td class="hi"><b>0</b></td><td>0</td><td>1.48 s</td><td>18.76</td><td>56.29</td><td>55.87</td><td>13.9</td><td>17.0</td><td>26.1</td><td>LIBERATED (softest edges)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp4c_truth_knight.jpg" alt="Complete 2^3 AdaLN Boolean truth table on knight" data-zoom="Exp 4C Truth Table on knight (Pure Rank-1 4-step, 4 NFEs): Rows with M=1 are identical clones; zeroing ONLY scalar M breaks collapse instantly.">
+    <p class="note"><b><code>knight</code> truth table (4 NFEs):</b> Every row with <code>M=1</code> outputs identical clones; zeroing ONLY <code>M</code> liberates pose, armor, and lighting immediately.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp4c_truth_clockmaker.jpg" alt="Complete 2^3 AdaLN Boolean truth table on 65-word clockmaker" data-zoom="Exp 4C Truth Table on ultra-detailed 65-word clockmaker prompt: every prop, brass gear, lamp, and cat preserved while shattering clone framing.">
+    <p class="note"><b>65-word <code>clockmaker</code> truth table:</b> Keeps every single specified workshop prop while restoring multi-angle cinematic variety.</p>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<h2 id="comfy"><small>shipped in ComfyUI-MAINodes &amp; ComfyUI-Dials</small>Live ComfyUI Nodes &amp; 265 KB Zero-Hook LoRAs</h2>
+<p>Everything above runs natively inside ComfyUI via two drop-in nodes — <b><code>MAIDialTurboUnclamp</code></b> and <b><code>MAIDialBasinRack</code></b> — using dynamic FP32 factored hooks that are safe on <code>int8_convrot</code> quantized weights and never lose tiny deltas to BF16 rounding. Even better, <b><code>DeTangle</code></b> can compile those Step-1 basins back into standard <b>265 KB Kohya LoRAs</b> that self-silence on Steps 2–4 by <code>4.9×–10.3×</code> so they work in any standard LoRA loader with <b>zero activation hooks</b>.</p>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/q1_unclamp_clockmaker.jpg" alt="Live ComfyUI MAIDialTurboUnclamp on 65-word clockmaker" data-zoom="Live ComfyUI MAIDialTurboUnclamp (0.95 s/img, 4 NFEs): M=1.0 clones vs M=0.25, M=0.00, on-the-fly QR-SVD from 1.13 GB, and 5-Step Graft (1.48 s/img, DINO 29.09).">
+    <p class="note"><b>Live ComfyUI <code>MAIDialTurboUnclamp</code> (<code>0.95 s/img</code>):</b> <code>M=0.25</code> jumps <code>clockmaker</code> DINO <code>14.1 → 19.6</code>; on-the-fly QR-SVD matches pre-pruned <code>4.47 MB</code>; 5-Step Graft hits <b><code>DINO 29.09</code></b> at <code>1.48 s/img</code>.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/q1_basin_cross_turbo_8corners.jpg" alt="Live ComfyUI MAIDialBasinRack Cross-Turbo PCA 8-Corners" data-zoom="Live ComfyUI MAIDialBasinRack Cross-Turbo PCA B34 (1.15 MB, 0 teacher rollouts, 4 NFEs): 8 distinct studio compositions on one fixed seed (LumD 68.54).">
+    <p class="note"><b><code>MAIDialBasinRack</code> Cross-Turbo PCA (<code>1.15 MB</code>, 0 teacher rollouts):</b> 8 distinct sharp lighting &amp; framing corners on locked seed <code>s4001</code> (<b><code>DINO 18.68 · PatD 36.42 · LumD 68.54</code></b>).</p>
+  </div>
+</div>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp7_8corners_clockmaker.jpg" alt="265 KB DeTangle self-gating Kohya Basin LoRAs on clockmaker" data-zoom="Exp 7: 265 KB DeTangle Compiled Self-Gating Kohya Basin LoRAs on clockmaker (0 hooks, all 4 steps): Row 2 visually matches explicit Step-1 gating (Row 3) and beats residual steering on sharpness.">
+    <p class="note"><b><code>265 KB</code> DeTangle Zero-Hook LoRAs (<code>clockmaker</code>):</b> Row 2 (all 4 steps, 0 hooks) visually matches explicit Step-1 gating (Row 3) while beating residual steering on sharpness (<code>lap 14.03</code> vs <code>12.20</code>).</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp7_8corners_cafe_sign.jpg" alt="265 KB DeTangle self-gating Kohya Basin LoRAs on cafe_sign" data-zoom="Exp 7: 265 KB DeTangle LoRAs on cafe_sign: Row 2 eliminates double-chalkboard late-step leakage seen in unregularized Row 1 while keeping crisp OPEN 24H signage.">
+    <p class="note"><b>Zero late-step text leakage (<code>cafe_sign</code>):</b> Null-space silencing against Steps 2–4 removes Row 1's double-chalkboard artifacts while keeping crisp <code>OPEN 24H</code> lettering across all 8 corners.</p>
+  </div>
+</div>
+
+<div class="strip">
+  <img src="turbo/q1_portrait_832x1216_autospread.jpg" alt="Resolution-agnostic 832x1216 portrait Auto-Spread" data-zoom="Resolution-agnostic 4x4 spatial steering on 832x1216 portrait: Auto-Spread jumps PatD 33.4 -> 45.4 and LumD 9.5 -> 19.9 with zero aspect-ratio distortion.">
+  <p class="note"><b>Resolution-agnostic <code>832×1216</code> portrait <code>Auto-Spread</code>:</b> A <code>4×4</code> spatial basin calibrated at <code>1024×1024</code> bilinearly scales onto non-square portraits with zero distortion (<code>PatD 33.4 → 45.4</code>, <code>LumD 9.5 → 19.9</code>).</p>
+</div>
+
+<!-- ====================================================================== -->
+<h2 id="h3"><small>cross-architecture proof · 50-block multimodal video DiT</small>MiniMax-H3 Video: 1.87 GB → 3.91 MB &amp; 1.66× Faster</h2>
+<p>Does the exact same Rank-1 AdaLN law hold on a completely different architecture — a 50-block, 3-modality (<code>video / text / audio</code>) video DiT? <b>Yes — even more starkly:</b></p>
+<ul>
+  <li><b>Literal Rank-1 collapse (<code>PR = 1.00–1.02</code>, <code>E@r1 = 0.990–0.999</code>):</b> 6 of 8 full <code>592–1,866 MB</code> H3 Turbo LoRAs collapse to literal Rank 1 past <code>B26</code>. Pruning <code>ref2v_4step</code> to <code>B28–49</code> shrinks <b><code>1,865.6 MB → 3.94 MB</code> BF16 (<code>474×</code> smaller, <code>95.2%</code> retained energy)</b>.</li>
+  <li><b>Modality-selective AdaLN lock-on &amp; zero-sampling block prediction:</b> <code>|cos(v1, shift_mlp)|</code> ranks strictly <code>video &gt; text &gt; audio</code> (<code>0.54</code> / <code>39σ</code> on <code>mlp.fc1</code>, <code>0.65</code> / <code>48σ</code> on <code>qkv</code>) and peaks at <b><code>B43–B44</code></b> — matching ReDiverse's published H3 collapsed block <code>B45</code> within 1 block without running a single forward pass!</li>
+  <li><b>Live 39-frame <code>832×480</code> video speedup &amp; <code>shift_video = 12.0</code> horizon discovery:</b> On-the-fly <b><code>3.91 MB</code> <code>r1_B28–49</code></b> runs <b><code>1.66×</code> faster (<code>3.55 s/clip</code> vs <code>5.88 s/clip</code>)</b> with smooth 39-frame motion. Because H3's <code>shift_video = 12.0</code> schedule concentrates early structure across Steps 1–3 (<code>sigmas = [1.0, 0.973, 0.923, 0.80, 0.0]</code>), unclamping <code>M</code> across <code>gate_steps = 2–3</code> cleanly lifts diversity (<b><code>+37%</code> DINO</b> on <code>S0_M0_g2</code>, beating the 1.87 GB full LoRA) while naive <code>step1_scale = 0</code> degrades sharpness and motion.</li>
+</ul>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp6_h3_block_profiles.png" alt="MiniMax-H3 50-block spectral profiles" data-zoom="Exp 6: MiniMax-H3 50-block MI profiles — literal PR=1.00 collapse past B26 and zero-sampling Step-1 AdaLN kick peaking at B43–44.">
+    <p class="note"><b>H3 50-block MI (0 sampling):</b> Literal <code>PR = 1.00</code> past <code>B26</code>; zero-sampling Step-1 kick peaks at <code>B43–44</code> (right on ReDiverse's <code>B45</code>).</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp6_h3_adaln_curves.png" alt="MiniMax-H3 modality-selective AdaLN alignment" data-zoom="Exp 6: Modality-selective AdaLN alignment — video > text > audio across both mlp.fc1 (39 sigma) and attn.qkv_proj (48 sigma).">
+    <p class="note"><b>Modality-selective lock-on:</b> Rank-1 Turbo detectors lock preferentially onto <code>video &gt; text &gt; audio</code> modulation vectors.</p>
+  </div>
+</div>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp6b_h3_clockmaker_vid_temporal_s6001.jpg" alt="Live MiniMax-H3 39-frame video temporal filmstrip" data-zoom="Exp 6B: Live 39-frame 832x480 H3 video — 3.91 MB Rank-1 B28-49 (477x smaller) runs 1.66x faster (3.55s vs 5.88s) with full smooth 39-frame motion.">
+    <p class="note"><b>Live 39-frame H3 video (<code>832×480</code>):</b> <code>3.91 MB</code> Rank-1 runs <b><code>1.66×</code> faster</b> (<code>3.55s</code> vs <code>5.88s</code>) with smooth 39-frame temporal flow (<code>tCos 0.857</code>, <code>mot 11.09</code>).</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp6b2_h3_shift12_knight_seeds.jpg" alt="MiniMax-H3 shift_video=12.0 multi-step unclamp truth table" data-zoom="Exp 6B-2: MiniMax-H3 shift_video=12.0 horizon ablation — M=0 over gate_steps=2–3 cleanly lifts variety (+37% DINO) while S0_M1 stays collapsed and naive scale=0 softens motion.">
+    <p class="note"><b><code>shift_video = 12.0</code> horizon proof:</b> Setting <code>gate_steps = 2–3</code> with <code>M=0</code> recovers <code>+37%</code> diversity cleanly while naive <code>step1_scale = 0</code> loses sharpness and motion.</p>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<h2 id="howto"><small>ready today</small>How to Run the Winner in ComfyUI</h2>
+<ol>
+  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies).</li>
+  <li><b>4-Step Daily Driver Winner (zero pre-pruning required):</b> Drop in <code>Turbo Unclamp (alpha)</code> (<code>MAIDialTurboUnclamp</code>), select any MOSS-Image 4-step Turbo LoRA (either the full <code>1.13 GB</code> file with <code>max_rank = 1</code>, <code>min_block = 21</code> on-the-fly, or a pre-pruned <code>1.83–4.47 MB</code> file), set <b><code>mean_clamp = 0.25</code></b> (or <code>0.00</code> on pure scenery for max pose spread), and sample at <code>4 steps · CFG 1.0 · euler / simple</code>.</li>
+  <li><b>5-Step Quality Graft Winner:</b> On the same <code>MAIDialTurboUnclamp</code> node, set <code>graft_lora_name</code> to an <code>8-step Rank-4</code> LoRA with <code>graft_start_step = 3</code>, <code>graft_max_rank = 4</code>, and sample at <code>5 steps · CFG 1.0</code>.</li>
+  <li><b>Fixed-Seed Permuter &amp; Auto-Spread:</b> Chain <code>Basin Dial Rack (alpha)</code> (<code>MAIDialBasinRack</code>) after <code>Turbo Unclamp</code> with a <code>.basin.safetensors</code> file in <code>models/loras/dials/basins/</code> — dial <code>permute_corner</code> (<code>0–7</code>) on a locked seed, or turn up <code>auto_spread_radius</code> for automatic per-seed variety.</li>
+  <li><b>Export Your Own <code>1.83 MB</code> Micro-R1 LoRA Offline (via <code>DeTangle</code>):</b>
+<pre><code># Prune a 1.13 GB MOSS 4-step Turbo LoRA to 1.83 MB BF16 Rank-1 (B25-41)
+python turbo_basin_cli.py prune-r1 --input moss_4step_full.safetensors \
+  --output moss_4step_r1_B25_41_bf16.safetensors --min-block 25 --dtype bf16
+
+# Prune a 1.87 GB MiniMax-H3 4-step Turbo LoRA to 3.94 MB BF16 Rank-1 (B28-49)
+python turbo_basin_cli.py prune-r1 --input minimax_h3_4step_full.safetensors \
+  --output minimax_h3_4step_r1_B28_49_bf16.safetensors --arch h3 --min-block 28 --dtype bf16</code></pre>
+  </li>
+</ol>
+
+<footer>
+  <p><b>Credits &amp; community shoulders:</b> PotatoForge (Rank-1 &amp; Rank-4 MOSS Mini Turbo LoRA observation), akhaliq (MOSS 3/4-step Turbo), lodestones (MOSS 8-step DMD2), lvladikov (eDMD+LADD checkpoints), nynxz (gradient-scored DeBand), ReSeed (Tang et al.) &amp; ReDiverse (Horoz et al.) for validating Step-1 intermediate block collapse across diffusion transformers.</p>
+  <p><b>Licenses:</b> Code and documentation are AGPL-3.0 (ComfyUI-MAINodes / ComfyUI-Dials / DeTangle). All images rendered locally on MOSS-Image-SFT-DeBand and MiniMax-H3.</p>
+  <p>MatlowAI · 2026 · <a href="index.html">ComfyUI-Dials Home</a> · <a href="moss.html">MOSS-Image Dials</a></p>
+</footer>
+</main>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image zoom preview">
+  <img id="lb-img" src="" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+const SEEDS = [5001, 5002, 5003, 5004];
+const BEACH_ARMS = [
+  {
+    key: "micro_1.8MB_M025",
+    short: "1.83 MB R1 + M=0.25",
+    badge: "★ 4s Winner",
+    label: "1.83 MB BF16 Rank-1 (B25–41) + M=0.25 (4 steps)",
+    size: "1.83 MB (621×)", nfes: "4 NFE", speed: "1.02 s", dino: "13.36", pat: "40.07", lum: "16.72", lap: "8.09", band: "1.230", vsTea: "10.18",
+    note: "<strong>★ 4-Step Daily Driver Winner (ultra-tiny edition):</strong> 621× smaller than the 1.13 GB original, 1.87× faster (1.02 s/img), and highest 4-step sharpness (lap 8.09 vs 6.53 full). Breaks rigid clones into candid balanced strides with crisp hands, toes, lighthouse, pier, and backlit surf spray."
+  },
+  {
+    key: "micro_4MB_M025",
+    short: "4.47 MB R1 + M=0.25",
+    badge: "★ 4s Winner",
+    label: "4.47 MB FP32 Rank-1 (B21–41) + M=0.25 (4 steps)",
+    size: "4.47 MB (254×)", nfes: "4 NFE", speed: "1.10 s", dino: "15.00", pat: "39.97", lum: "15.22", lap: "7.78", band: "1.226", vsTea: "9.35",
+    note: "<strong>★ 4-Step Daily Driver Winner (FP32 edition):</strong> Highest semantic DINO diversity of all 8 arms (15.00) while staying right beside the 25-step Teacher (drift 9.35). Virtually indistinguishable from 1.83 MB BF16 with extra FP32 safety headroom on subtle prompts."
+  },
+  {
+    key: "graft_5s_M025",
+    short: "5-Step Quality Graft",
+    badge: "★ Overall Winner",
+    label: "5-Step Quality Graft: 4.47 MB R1 M=0.25 → 8s R4 (5 steps)",
+    size: "4.47 MB + R4", nfes: "5 NFE", speed: "1.68 s", dino: "11.66", pat: "40.45", lum: "18.13", lap: "7.73", band: "1.113", vsTea: "9.55",
+    note: "<strong>★ Overall Quality + Diversity Winner:</strong> Still faster than vanilla 4-step 1,134 MB Full Turbo (1.68s vs 1.91s!), keeps M=0.25's dynamic poses, cleans up background pier pilings and replaces s5003's slightly warped foreground gull with three graceful gulls, and hits the cleanest DeBand score (1.113)."
+  },
+  {
+    key: "micro_4MB_M000",
+    short: "4.47 MB R1 + M=0.00",
+    badge: "",
+    label: "4.47 MB FP32 Rank-1 (B21–41) + M=0.00 (4 steps)",
+    size: "4.47 MB (254×)", nfes: "4 NFE", speed: "1.09 s", dino: "12.89", pat: "43.64", lum: "18.91", lap: "7.66", band: "1.153", vsTea: "9.20",
+    note: "<strong>Maximum 4-Step Pose Freedom:</strong> Highest fast layout spread (PatD 43.64, closing 66% of the gap to 25-step Teacher) and closest to Teacher (9.20). Look at s5002 (candid sideways splashing profile stride!) and s5004 (sunset profile gaze) — zero anatomy defects on this beach scene."
+  },
+  {
+    key: "micro_4MB_M025_autospread",
+    short: "4.47 MB + Auto-Spread",
+    badge: "",
+    label: "4.47 MB R1 M=0.25 + MAIDialBasinRack Auto-Spread (4 steps)",
+    size: "4.47 MB + basin", nfes: "4 NFE", speed: "1.09 s", dino: "13.76", pat: "41.20", lum: "18.59", lap: "7.61", band: "1.189", vsTea: "12.37",
+    note: "<strong>Seed-Keyed Basin Auto-Spread:</strong> Adds deterministic per-seed 4×4 spatial + channel steering on Step 1 at zero speed penalty (1.09 s/img), nudging headland/pier layout, sunset tint, and camera framing further apart (PatD 41.20, LumD 18.59)."
+  },
+  {
+    key: "full_1134MB_M100",
+    short: "1,134 MB Full (M=1.0)",
+    badge: "",
+    label: "1,134 MB Full 4-Step Turbo Baseline (M=1.0, unmodified)",
+    size: "1,134 MB (1×)", nfes: "4 NFE", speed: "1.91 s", dino: "13.25", pat: "32.77", lum: "18.55", lap: "6.53", band: "1.136", vsTea: "12.78",
+    note: "<strong>The Vanilla Turbo Clone Trap:</strong> Slowest 4-step arm (1.91s), softest sharpness (lap 6.53), furthest from Teacher (12.78), and severely layout-collapsed (PatD 32.77) — she is bolted dead-center with stiff mannequin arms across every single seed."
+  },
+  {
+    key: "micro_4MB_M100",
+    short: "4.47 MB R1 (M=1.0)",
+    badge: "",
+    label: "4.47 MB FP32 Rank-1 (B21–41), Clamped (M=1.0, 4 steps)",
+    size: "4.47 MB (254×)", nfes: "4 NFE", speed: "1.09 s", dino: "7.98", pat: "32.97", lum: "18.13", lap: "6.93", band: "1.098", vsTea: "9.35",
+    note: "<strong>Proof of the 254× Micro Circuit:</strong> Matches the 1,134 MB full LoRA visually while running 1.75× faster (1.09s) and sharper (lap 6.93) — and inherits the exact same bolted-center clone collapse until you lower M."
+  },
+  {
+    key: "teacher_25s",
+    short: "25-step Teacher (CFG 3)",
+    badge: "",
+    label: "25-Step MOSS-Image-SFT-DeBand Base Teacher (CFG 3.0, 50 NFEs)",
+    size: "0 MB (base)", nfes: "50 NFE", speed: "9.01 s", dino: "11.33", pat: "49.01", lum: "36.23", lap: "18.04", band: "1.249", vsTea: "0.00",
+    note: "<strong>Gold-Standard Reference (50 NFEs, 9.01 s/img):</strong> Still leads on true 35mm film grain (lap 18.04) and wide macro horizon/driftwood framing variety (PatD 49.01, LumD 36.23) at 8.8× the compute cost of our 1.83 MB Micro-R1 winner."
+  }
+];
+
+const CORNERS_SIGNS = ["---", "+--", "-+-", "++-", "--+", "+-+", "-++", "+++"];
+const CORNER_METHODS = [
+  {
+    key: "cross_turbo_b34",
+    short: "Cross-Turbo PCA B34 (1.15 MB)",
+    label: "MAIDialBasinRack · Cross-Turbo PCA B34 (1.15 MB, 0 teacher rollouts, 4 NFEs)",
+    dino: "9.76", pat: "18.90", lum: "4.60", lap: "7.45", band: "1.036",
+    note: "<strong>Zero-teacher-rollout basin steering:</strong> On this densely specified 89-word beach scene (locked seed s5001), flipping the 3 sign axes cleanly shifts pier length (c0 long span vs c1/c3 short), coastal cliff/headland mass (c3 steep cliff vs c7 open bay), sunset violet-vs-amber tint, and foot splash with clean anatomy across all 8 corners (band 1.036)."
+  },
+  {
+    key: "detangle_265kb_0hooks",
+    short: "DeTangle 265 KB × 3 (0 Hooks)",
+    label: "DeTangle Compiled Self-Gating Kohya LoRAs (265 KB × 3, all 4 steps, 0 hooks)",
+    dino: "7.01", pat: "13.87", lum: "2.22", lap: "7.90", band: "1.087",
+    note: "<strong>Standard Kohya LoRAs, zero runtime hooks:</strong> Compiled offline via closed-form null-space refitting on 6 non-beach calibration prompts. Keeps higher sharpness (lap 7.90) and cleanly relocates the lighthouse headland (compare c7 vs c0/c4), clouds, and dress breeze — gentler on an out-of-domain 89-word beach than on studio scenes (clockmaker PatD 35.1)."
+  }
+];
+
+let activeA = 0;
+let activeB = 5; // default compare: 1.83 MB Winner vs 1,134 MB Full Baseline
+let activeCorner = 0;
+
+function renderMetrics(el, a) {
+  el.innerHTML =
+    `<span>Size <b>${a.size}</b></span>` +
+    `<span><b>${a.nfes}</b> (${a.speed})</span>` +
+    `<span>DINO <b>${a.dino}</b></span>` +
+    `<span>PatD <b>${a.pat}</b></span>` +
+    `<span>Sharp <b>${a.lap}</b></span>` +
+    `<span>Band <b>${a.band}</b></span>`;
+}
+
+function renderArm(slot, idx) {
+  const a = BEACH_ARMS[idx];
+  document.getElementById(`title-${slot}`).textContent = a.label;
+  renderMetrics(document.getElementById(`metrics-${slot}`), a);
+  document.getElementById(`note-${slot}`).innerHTML = a.note;
+  const grid = document.getElementById(`grid-${slot}`);
+  grid.innerHTML = SEEDS.map(s => `
+    <figure class="tile">
+      <img loading="lazy" src="turbo/tiles/beach_${a.key}_s${s}.jpg"
+           alt="${a.label} — seed ${s}"
+           data-zoom="${a.label} · seed s${s} (${a.size}, ${a.speed})">
+      <figcaption><span>s${s}</span><span>${a.speed}</span></figcaption>
+    </figure>`).join("");
+}
+
+function initBeach() {
+  const tabsA = document.getElementById("tabs-a");
+  const selB = document.getElementById("select-b");
+
+  BEACH_ARMS.forEach((a, i) => {
+    const btn = document.createElement("button");
+    btn.className = "tab" + (i === activeA ? " active" : "");
+    btn.innerHTML = a.short + (a.badge ? `<span class="star">${a.badge}</span>` : "");
+    btn.onclick = () => {
+      activeA = i;
+      Array.from(tabsA.children).forEach((c, j) => c.classList.toggle("active", j === i));
+      renderArm("a", activeA);
+    };
+    tabsA.appendChild(btn);
+
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = a.short + (a.badge ? ` (${a.badge})` : "");
+    if (i === activeB) opt.selected = true;
+    selB.appendChild(opt);
+  });
+
+  selB.onchange = () => {
+    activeB = Number(selB.value);
+    renderArm("b", activeB);
+  };
+
+  renderArm("a", activeA);
+  renderArm("b", activeB);
+}
+
+function renderCorners(idx) {
+  const m = CORNER_METHODS[idx];
+  document.getElementById("corner-title").textContent = m.label;
+  document.getElementById("corner-metrics").innerHTML =
+    `<span>DINO <b>${m.dino}</b></span>` +
+    `<span>PatD <b>${m.pat}</b></span>` +
+    `<span>LumD <b>${m.lum}</b></span>` +
+    `<span>Sharp <b>${m.lap}</b></span>` +
+    `<span>Band <b>${m.band}</b></span>`;
+  document.getElementById("corner-note").innerHTML = m.note;
+  document.getElementById("corner-grid").innerHTML = CORNERS_SIGNS.map((sgn, c) => `
+    <figure class="tile">
+      <img loading="lazy" src="turbo/tiles/beach_corner_${m.key}_c${c}.jpg"
+           alt="${m.short} corner c${c} (${sgn})"
+           data-zoom="${m.label} · corner c${c} (${sgn}) · fixed seed s5001">
+      <figcaption><span>corner c${c}</span><span>(${sgn})</span></figcaption>
+    </figure>`).join("");
+}
+
+function initCorners() {
+  const wrap = document.getElementById("corner-tabs");
+  CORNER_METHODS.forEach((m, i) => {
+    const btn = document.createElement("button");
+    btn.className = "tab" + (i === activeCorner ? " active" : "");
+    btn.textContent = m.short;
+    btn.onclick = () => {
+      activeCorner = i;
+      Array.from(wrap.children).forEach((c, j) => c.classList.toggle("active", j === i));
+      renderCorners(i);
+    };
+    wrap.appendChild(btn);
+  });
+  renderCorners(activeCorner);
+}
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+const lbCap = document.getElementById("lb-cap");
+document.addEventListener("click", e => {
+  const img = e.target.closest("img[data-zoom]");
+  if (img) {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = img.dataset.zoom || img.alt || "";
+    lb.classList.add("open");
+  } else if (e.target === lb || e.target === lbImg || e.target === lbCap) {
+    lb.classList.remove("open");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") lb.classList.remove("open");
+});
+
+initBeach();
+initCorners();
+</script>
+</body>
+</html>
