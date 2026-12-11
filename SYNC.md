@@ -4,7 +4,7 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `51f2207858fe8206805cc680ed81cea2e4c02445` (2026-12-11T13:37:49-05:00 dials: add live-verified Ideogram 4.6 5s Native Graft + 2D Basins workflow pair)
+- commit: `984609ee18d3c640c1704d897a7e320cbc346316` (2026-12-11T18:17:48-05:00 dials: auto-remap pruned HyperFlow basins, polish 4-9MP tooltips, add H3-Image 4MP/9MP workflow)
 - MAINodes version at that commit: 1.2.11
 - synced: 2026-12-11
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
@@ -15,15 +15,15 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | area | files | bytes |
 |---|---|---|
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
-| dials package (Python) | 12 | 209761 |
+| dials package (Python) | 12 | 211665 |
 | dials research notes | 65 | 322191 |
-| example workflows | 34 | 1232158 |
+| example workflows | 36 | 1244643 |
 | blueprints | 2 | 153412 |
-| tests | 19 | 206452 |
+| tests | 19 | 210366 |
 | rack web file | 1 | 135143 |
 | node help pages | 4 | 16190 |
 | generated | 1 | 8560 |
-| **total** | 145 | 2606202 |
+| **total** | 147 | 2624505 |
 
 The full list is in `tools/sync_manifest.json`.
 

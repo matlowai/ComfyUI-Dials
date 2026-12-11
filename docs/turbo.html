@@ -683,7 +683,7 @@
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
-  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies) — or drag any of the <b>5 live-verified example workflows</b> in <code>examples/dials/</code> (<code>dials_moss_turbo_unclamp_winner_4s.json</code>, <code>dials_moss_turbo_quality_graft_5s.json</code>, <code>dials_h3_turbo_unclamp_video_basins.json</code>, <code>dials_krea2_turbo_unclamp_micro_basins.json</code>, <code>dials_ig46_native_graft_5s_basins.json</code>) straight into ComfyUI!</li>
+  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies) — or drag any of the <b>6 live-verified example workflows</b> in <code>examples/dials/</code> (<code>dials_moss_turbo_unclamp_winner_4s.json</code>, <code>dials_moss_turbo_quality_graft_5s.json</code>, <code>dials_h3_turbo_unclamp_video_basins.json</code>, <code>dials_krea2_turbo_unclamp_micro_basins.json</code>, <code>dials_ig46_native_graft_5s_basins.json</code>, <code>dials_h3_image_4mp_9mp_basins.json</code>) straight into ComfyUI! <i>(<code>MAIDialBasinRack</code> automatically remaps 50-block H3 basins <code>[36,40,44]→[33,37,41]</code> on 47-block structurally pruned <code>HyperFlowModel</code> checkpoints.)</i></li>
   <li><b>4-Step Daily Driver Winner (zero pre-pruning required):</b> Drop in <code>Turbo Unclamp (alpha)</code> (<code>MAIDialTurboUnclamp</code>), select any MOSS-Image 4-step Turbo LoRA (either the full <code>1.13 GB</code> file with <code>max_rank = 1</code>, <code>min_block = 21</code> on-the-fly, or a pre-pruned <code>1.83–4.47 MB</code> file), set <b><code>mean_clamp = 0.25</code></b> (or <code>0.00</code> on pure scenery for max pose spread), and sample at <code>4 steps · CFG 1.0 · euler / simple</code>.</li>
   <li><b>5-Step Quality Graft Winner:</b> On the same <code>MAIDialTurboUnclamp</code> node, set <code>graft_lora_name</code> to an <code>8-step Rank-4</code> LoRA with <code>graft_start_step = 3</code>, <code>graft_max_rank = 4</code>, and sample at <code>5 steps · CFG 1.0</code>.</li>
   <li><b>Fixed-Seed Permuter &amp; Auto-Spread:</b> Chain <code>Basin Dial Rack (alpha)</code> (<code>MAIDialBasinRack</code>) after <code>Turbo Unclamp</code> with a <code>.basin.safetensors</code> file in <code>models/loras/dials/basins/</code> — dial <code>permute_corner</code> (<code>0–7</code>) on a locked seed, or turn up <code>auto_spread_radius</code> for automatic per-seed variety.</li>
@@ -694,7 +694,11 @@ python turbo_basin_cli.py prune-r1 --input moss_4step_full.safetensors \
 
 # Prune a 1.87 GB MiniMax-H3 4-step Turbo LoRA to 3.94 MB BF16 Rank-1 (B28-49)
 python turbo_basin_cli.py prune-r1 --input minimax_h3_4step_full.safetensors \
-  --output minimax_h3_4step_r1_B28_49_bf16.safetensors --arch h3 --min-block 28 --dtype bf16</code></pre>
+  --output minimax_h3_4step_r1_B28_49_bf16.safetensors --arch h3 --min-block 28 --dtype bf16
+
+# Remap 50-block H3 .basin or 463 KB Kohya LoRA keys for 47-block pruned HyperFlow 14B
+python turbo_basin_cli.py remap-blocks --in h3_detangle_basin_1_r2_fp32.safetensors \
+  --out h3_hyperflow_basin_1_r2_fp32.safetensors --dropped-blocks 6,21,22</code></pre>
   </li>
 </ol>
 
