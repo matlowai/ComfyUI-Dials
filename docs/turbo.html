@@ -451,6 +451,19 @@
   </div>
 </div>
 
+<h3>Third Architecture Proof: Full-Weight 13B Krea 2 (Zero LoRA Bottleneck)</h3>
+<p>Is late-block low-rank collapse just a quirk of LoRA distillation? Diffing <b>full-weight</b> 13B <code>Krea 2</code> (<code>krea-2-raw-plus-distill-s71 − krea-2-raw</code>, exact BF16, max rank <code>6,144</code>) proves it is <b>intrinsic to few-step distillation itself</b>: even unconstrained full-weight updates collapse late blocks to <code>PR = 6.8–13.0</code> (<code>E@r1 = 0.68</code>, <code>E@r16 = 0.98</code> in <code>B25–27</code>), lock onto AdaLN <code>shift(σ → 1.0)</code> (<code>7.6σ–28.8σ</code>), and spike Step-1 kick at <b><code>B23</code> (82% depth — right beside MOSS's 81% <code>B34</code> and H3's 88% <code>B44</code>!)</b>.</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp9_krea2_block_profiles.png" alt="Krea 2 28-block full-weight diff spectral profiles" data-zoom="Exp 9: Full-weight 13B Krea 2 (Distill-s71 minus Raw, exact BF16, max rank 6144) spontaneously collapses to PR=6.8-13.0 (E@r1->0.68, E@r16->0.98 at B25-27) with Step-1 AdaLN kick spiking at B23 (82% depth) & B27.">
+    <p class="note"><b>Full-weight 13B Krea 2 MI:</b> Zero LoRA bottleneck, yet late blocks plunge to <code>E@r1 = 0.68 / E@r16 = 0.98</code> and Step-1 kick spikes at <code>B23</code> (82% depth) &amp; <code>B27</code>.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp9_krea2_adaln_curves.png" alt="Krea 2 Step-1 AdaLN cosine alignment vs sigma" data-zoom="Exp 9: Krea 2 full-weight distill top singular vector v1 climbs monotonically toward sigma=1.0 (5x-8x above random floor; pixel-identical between exact BF16 s71 and FP8 Turbo).">
+    <p class="note"><b>Universal Step-1 AdaLN lock-on (3rd DiT family):</b> <code>|cos(v1, shift(σ))|</code> rises monotonically toward <code>σ = 1.0</code> across both <code>mlp.up</code> and <code>attn.wq</code> (identical on BF16 <code>s71</code> and FP8 Turbo).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today</small>How to Run the Winner in ComfyUI</h2>
 <ol>
