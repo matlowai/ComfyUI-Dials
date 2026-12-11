@@ -654,6 +654,19 @@
   </div>
 </div>
 
+<h3>Physical Block-Remapping Proof on 47-Block Pruned <code>HyperFlow Flash 14B</code> &amp; 4-Paradigm <code>463 KB</code> Transfer (<code>Exp 30</code>)</h3>
+<p>Can our <code>463 KB</code> zero-hook DeTangle Kohya LoRAs (compiled once on <b>50-block 4-step LightX2V DMD</b>) survive <i>structural transformer pruning</i>? <b>HyperFlow Flash 14B</b> physically deletes blocks <code>[6, 21, 22]</code> (leaving <code>47</code> blocks) and low-rank-factors <code>B01–23</code> into a 6-step two-time <code>(t, r)</code> checkpoint. Blindly patching our <code>463 KB</code> LoRAs at <b>unmapped <code>B36+40+44</code></b> (shifted to physical <code>B39+43+47</code>) produces <b><code>8/8</code> dead-frozen clones</b> (<code>DINO = 6.96 · LumD = 1.31</code>). Renaming <b>ONLY those 3 block indices (<code>36→33, 40→37, 44→41</code> — 0 retraining, 0 hooks!)</b> causes the exact same <code>463 KB</code> weights to explode across 8 dramatically different camera angles (<b><code>DINO = 25.11</code>, <code>3.61×</code> jump · <code>LumD = 23.19</code>, <code>17.7×</code> jump!</b>) at <b><code>3.79 s/clip</code></b> — <b><code>1.96×</code> higher DINO than explicit residual hooks (<code>12.80</code>)</b>! The same <code>463 KB</code> LoRAs also transfer cleanly across all 8 steps of <b>Data-Free <code>FastH3 8-Step v2</code></b> (<code>5.57 s/clip</code>, <code>tCos 0.931 &gt; Base 0.927</code>), completing a <b>4-paradigm zero-shot H3 transfer proof</b>!</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp30a_hyperflow_8corners_knight_vid.jpg" alt="Exp 30A HyperFlow Flash 14B (47-Block Pruned) Causal Block-Remapping Proof on Knight (3.61x DINO!)" data-zoom="Exp 30A (47-Block Structurally Pruned HyperFlow Flash 14B, deleted [6,21,22]): Row 1 (Unmapped B36+40+44) = 8/8 dead-frozen clones (DINO 6.96, LumD 1.31)! Row 2 (Physically Remapped B33+37+41 — exact same 463 KB LightX2V tensors, 0 retraining, 0 hooks!) explodes to DINO 25.11 (3.61x!), PatD 52.19 (3.49x!), LumD 23.19 (17.7x!) at 3.79 s/clip — beating Row 3 explicit residual hooks (12.80) by 1.96x!">
+    <p class="note"><b>Causal Block-Remapping Proof (<code>Exp 30A</code>):</b> Row 1 (unmapped) = dead clones; Row 2 (remapped <code>36→33, 40→37, 44→41</code>, 0 hooks!) = <b><code>3.61×</code> DINO, <code>17.7×</code> LumD</b>!</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp30b_fasth3v2_8s_detangle_temporal_clockmaker_vid.jpg" alt="Exp 30B Data-Free FastH3 8-Step v2 Zero-Shot 463 KB 0-Hook LoRAs Temporal Proof (All 8 Steps)" data-zoom="Exp 30B (4th Independent H3 Paradigm — Data-Free FastH3 8-Step v2): Exact same 4-step LightX2V-compiled 463 KB zero-hook DeTangle LoRAs steer c0 (bright sunlit workshop) vs c7 (warm shallow-DOF studio) across all 8 steps at exact Base speed (5.57 s/clip, tCos 0.931 > Base 0.927)!">
+    <p class="note"><b>4th H3 Paradigm (<code>Exp 30B</code>):</b> 4-step LightX2V <code>463 KB</code> LoRAs run hook-free across all 8 steps of <code>FastH3 v2</code> at <code>5.57 s/clip</code> (<code>tCos 0.931</code>!).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
