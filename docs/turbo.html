@@ -667,6 +667,19 @@
   </div>
 </div>
 
+<h3>Ideogram 4.6 Creator Triple-Stack (<code>5s Graft + Style + 2D Basins</code>) &amp; <code>16:9</code> / <code>2K</code> Scaling (<code>Exp 31</code>)</h3>
+<p>Stacking all three Ideogram 4.6 breakthroughs simultaneously — <b><code>5s Native Graft</code> + Creator Style LoRA/LoKr + <code>2D Spatial Basins</code></b> — runs at <b><code>2.49–2.54 s/img</code></b> (<code>0.01–0.06s</code> overhead, <b><code>2.3–2.7×</code> faster than the <code>12s</code> Style Oracle</b>!): on <code>ID_Vintage_Beauties_v1</code> R32 it jumps <b><code>LumD +56%</code> (<code>27.67 → 43.12</code>)</b> and <b><code>PatD 49.49</code></b> (beating even the 12s Oracle!) with <b>zero style dilution (<code>vsOracle 12.21</code> vs <code>12.09</code>)</b>; on <code>Realism_Engine_V5</code> LoKr it hits <b><code>PatD 50.27 · LumD +27%</code></b> and renders <code>8/8</code> spotless frames (<code>0</code> duplications!). And our <code>1024px</code>-compiled <code>4×4</code> spatial basins + <code>397 KB</code> zero-hook LoRAs scale zero-retraining to <b><code>16:9</code> widescreen (<code>1344×768</code>, <code>2.5s</code>, flipping the pier end-to-end!)</b> and <b><code>2K</code> (<code>1536×1536</code>, <code>2.36 MP</code>, <code>6.36–6.96s</code>)</b> with <b><code>20/20</code> razor-sharp <code>1:1</code> pixel crops</b>!</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp31b_ig46_16x9_1344x768_full.jpg" alt="Exp 31B Ideogram 4.6 Widescreen 16:9 (1344x768, 2.5s) Pier Flip & 397 KB Zero-Hook LoRAs" data-zoom="Exp 31B (Ideogram 4.6 Widescreen 16:9, 1344x768, 2.5 s/img): 1024px-compiled 4x4 Early Spatial Basin flips the wooden pier all the way from left to right across a 16:9 cinema frame (PatD 46.27), while 397 KB zero-hook LoRAs run at exact Base steady speed (2.36-2.46s)!">
+    <p class="note"><b><code>16:9</code> Cinema Scaling (<code>Exp 31B</code>, <code>2.5s</code>):</b> Flips the wooden pier end-to-end across <code>1344×768</code> (<code>PatD 46.27</code>) with zero retraining!</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp31b_ig46_2k_1536x1536_1to1_crops.jpg" alt="Exp 31B Ideogram 4.6 True 1:1 512px Pixel Crops at 2K (1536x1536, 2.36 MP, 10/10 Spotless)" data-zoom="Exp 31B (Ideogram 4.6 True 1:1 512px Pixel Center-Crops at 2K 1536x1536, 2.36 MP): 10/10 spotless medium-format crops across Base, Early Spatial c0/c7 (DINO 17.80, PatD 43.16), and 397 KB zero-hook LoRAs (6.36s exact Base speed, sharper than Base)!">
+    <p class="note"><b><code>2K</code> (<code>2.36 MP</code>) True <code>1:1</code> Crops (<code>Exp 31B</code>):</b> <code>10/10</code> spotless hair, knit &amp; gears at <code>6.36–6.96s</code> (<code>397 KB</code> LoRAs match exact Base speed!).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
