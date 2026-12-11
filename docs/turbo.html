@@ -641,6 +641,19 @@
   </div>
 </div>
 
+<h3>Anti-Distillation Geometry &amp; Native HD <code>1280×720</code> (<code>768p</code>) 39-Frame H3 Video (<code>Exp 29</code>)</h3>
+<p>What does a <b>De-Distillation Training Adapter</b> (<code>minimax_h3_training_adapter_v1</code>, <code>155 MB</code> R16) do compared to Style LoRAs and <code>768p</code> Turbo LoRAs? Exact 50-block signed Frobenius MI exposes a remarkable third regime: unlike Style LoRAs (which <i>expand</i> rank in late blocks), the de-distillation training adapter <b>collapses to Rank 1 right past <code>B28</code></b> (<code>PR 3.08 → 1.69, E@r1 = 81.3%</code>, norm doubling <code>1.62 → 3.46</code>) and <b>locks onto the exact same Step-1 AdaLN input detector <code>v1</code></b> (<code>|v1| = 0.242</code>, <code>18σ–31σ</code> above random!) while steering an almost orthogonal output vector (<code>|u1| = 0.099</code>). Live at full <b>HD <code>1280×720</code> (39 frames)</b>, <code>1,956 MB</code> Full <code>768p</code> collapses into near-identical knight clones (<code>DINO = 13.75</code>), while <b><code>5s HD Graft + Zero-Shot 480p-Compiled Basin (space="spatial")</code></b> lifts HD diversity <b><code>+76%</code> (<code>DINO = 24.18 · PatD = 60.77 · LumD = 61.58</code>)</b> at matching sharpness (<code>lap 13.57</code>) and the <b>highest temporal coherence of all 5 arms (<code>tCos = 0.958</code> vs Full <code>0.943</code>)</b>!</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp29a_h3_anti_distill_and_768p_mi.png" alt="Exp 29A MiniMax-H3 Anti-Distillation Training Adapter v1 vs 768p HD Turbo Suite 50-Block Signed MI" data-zoom="Exp 29A (50-Block Signed MI across 6 MiniMax-H3 Adapters): Training Adapter v1 (red) collapses to PR=1.69 (81.3% E@r1) past B28 and locks onto the exact same Step-1 AdaLN input detector v1 (18-31 sigma!) while steering an orthogonal output vector (cos_F=+0.027); all 4 Turbo adapters jump strictly positive (+0.15 to +0.50) past B28!">
+    <p class="note"><b>Anti-Distillation MI (<code>Exp 29A</code>):</b> De-distill <code>Training Adapter v1</code> (red) locks onto the exact <code>B28–49</code> <code>v1</code> detector (<code>18–31σ</code>!) with orthogonal <code>u1</code>.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp29b_hd768p_seeds_knight_vid.jpg" alt="Exp 29B Native HD 1280x720 39-Frame MiniMax-H3 Video Showdown (Knight: +76% DINO, Top tCos 0.958)" data-zoom="Exp 29B (Native HD 1280x720 39-Frame MiniMax-H3 Video): Row 1 (1,956 MB Full 768p) clones near-identical knight poses across s6001-s6003 (DINO 13.75); Row 5 (5s HD Graft + Zero-Shot 480p Basin, space='spatial') lifts diversity +76% (DINO 24.18) with sharp sunlit forest armor & top temporal coherence (tCos 0.958)!">
+    <p class="note"><b>Native HD <code>1280×720</code> 39f Video (<code>Exp 29B</code>):</b> Row 5 (<code>5s HD Graft + Zero-Shot 480p Basin</code>) breaks Row 1's clones (<b><code>+76%</code> DINO</b>, top <code>tCos 0.958</code>!).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
