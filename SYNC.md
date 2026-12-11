@@ -4,7 +4,7 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `363d208c5666dd681d03ceb62bacde04aa2b1cda` (2026-12-11T09:51:37-05:00 dials: add 4 ready-to-drop 3-family Turbo Unclamp & Basin example workflows + nodes.py polish)
+- commit: `aa15cbdb9ef0404943389534047cbefa1e29680b` (2026-12-11T10:44:29-05:00 dials: fix MOSS example workflow model/VAE/EmptyFlux2LatentImage paths (live-verified 4/4 PASS))
 - MAINodes version at that commit: 1.2.11
 - synced: 2026-12-11
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout> --ref dials-turbo-basins-2026-12-11`
@@ -17,13 +17,13 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
 | dials package (Python) | 12 | 200077 |
 | dials research notes | 65 | 322191 |
-| example workflows | 32 | 1215045 |
+| example workflows | 32 | 1215404 |
 | blueprints | 2 | 153412 |
 | tests | 19 | 198351 |
 | rack web file | 1 | 135143 |
 | node help pages | 4 | 16190 |
 | generated | 1 | 8560 |
-| **total** | 143 | 2571304 |
+| **total** | 143 | 2571663 |
 
 The full list is in `tools/sync_manifest.json`.
 
