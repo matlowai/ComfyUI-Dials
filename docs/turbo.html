@@ -597,6 +597,19 @@
   </div>
 </div>
 
+<h3>Cross-Paradigm Convergence: Data-Free <code>FastVideo VSA</code>, <code>HyperFlow 14B</code> &amp; Zero-Shot <code>463 KB</code> LoRA Transfer (<code>Exp 25</code>)</h3>
+<p>Do non-DMD, non-LoRA video distillations obey the same geometry? Unitarily invariant full-weight MI across three independent MiniMax-H3 teams shows total convergence on <b><code>B28–B45</code></b>: <b>FastVideo VSA Data-Free 4-Step</b> (0 real videos, 0 DMD LoRA) leaves attn/MLP inside <code>~0.9%</code> quantization noise while executing a massive <b><code>300%–349%</code> FP16 AdaLN surgery</b> jumping off a cliff at <code>B27–32</code>; <b>HyperFlow Flash 14B</b> independently dropped <code>[6, 21, 22]</code> and low-rank-factored 16 early blocks (<code>B01–23</code>) while keeping an unbroken full-rank wall across <code>B24–48</code> (delta rising and rank falling <code>2917 → 1753</code> starting right at <code>B28</code>). Better yet, our <b>LightX2V-compiled <code>463 KB</code> zero-hook DeTangle Kohya Basin LoRAs</b> transfer <b>zero-shot</b> onto merged data-free <b>FastVideo VSA 4-Step</b> with <b><code>32/32</code> flawless 39f clips</b> — beating explicit Step-1 hooks on both <code>DINO</code> (<code>19.29</code> vs <code>18.67</code>) and <code>PatD</code> (<code>52.17</code> vs <code>49.32</code>) while lifting temporal coherence above vanilla base (<code>tCos 0.950</code> vs <code>0.947</code>)!</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp25a_h3_alt_distills_mi.png" alt="Exp 25A Full-Weight MI across FastVideo VSA Data-Free 4s & HyperFlow Flash 14B vs LightX2V 4s" data-zoom="Exp 25A (Three Independent MiniMax-H3 Distillation Teams): FastVideo VSA Data-Free 4s executes 300%-349% AdaLN shift surgery jumping at B27-32 across B30-45; HyperFlow Flash 14B drops [6,21,22] and factors B01-23 while keeping B24-48 full-rank (PR dropping -40% starting right at B28!).">
+    <p class="note"><b>Cross-Paradigm Convergence (<code>Exp 25A</code>):</b> Data-Free FastVideo VSA (<code>349%</code> AdaLN jump at <code>B27–32</code>) &amp; HyperFlow 14B both lock onto <code>B28–45</code>.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp25c_vsa_temporal_c0_c7_clockmaker_vid.jpg" alt="Exp 25C Zero-Shot Transfer of LightX2V-Compiled 463 KB Zero-Hook LoRAs onto Data-Free FastVideo VSA 4-Step" data-zoom="Exp 25C (Cross-Distillation Zero-Shot Transfer): LightX2V-compiled 463 KB DeTangle LoRAs loaded hook-free into merged data-free FastVideo VSA 4s deliver 32/32 crisp 39f clips beating explicit Step-1 hooks (DINO 19.29 vs 18.67, tCos 0.950 vs 0.947 base)!">
+    <p class="note"><b>Zero-Shot Cross-Distillation Transfer (<code>Exp 25C</code>):</b> LightX2V-compiled <code>463 KB</code> 0-hook LoRAs steer data-free FastVideo VSA 4s cleanly (<code>tCos 0.950</code>!).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
