@@ -4,7 +4,7 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `ee912d063ad04bf26e54ab451535a2bb32f56b7f` (2026-12-11T02:45:24-05:00 Dials: add Turbo Unclamp (Step-1 AdaLN mean_clamp + R1 pruner + graft) and Residual-Stream Basin Dial Rack)
+- commit: `bf8abd4e5563ac6944344b2576e168bbe145d98a` (2026-12-11T03:35:37-05:00 Dials: normalize BasinDialRack multi-block strength by 1/sqrt(N) and calibrate default range)
 - MAINodes version at that commit: 1.2.11
 - synced: 2026-12-11
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout> --ref dials-turbo-basins-2026-12-11`
@@ -15,15 +15,15 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | area | files | bytes |
 |---|---|---|
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
-| dials package (Python) | 12 | 187202 |
+| dials package (Python) | 12 | 187477 |
 | dials research notes | 65 | 322191 |
 | example workflows | 24 | 1143731 |
 | blueprints | 2 | 153412 |
 | tests | 19 | 190593 |
 | rack web file | 1 | 135143 |
-| node help pages | 4 | 15734 |
+| node help pages | 4 | 16045 |
 | generated | 1 | 8560 |
-| **total** | 135 | 2478901 |
+| **total** | 135 | 2479487 |
 
 The full list is in `tools/sync_manifest.json`.
 
