@@ -584,6 +584,19 @@
   </div>
 </div>
 
+<h3>Why Turbo LoRAs Wreck Style LoRAs — And How <code>5s Native Graft</code> Saves Them (<code>Exp 24</code>)</h3>
+<p>Comparing <b>two Turbo LoRAs</b> (<code>TurboTime v1</code> &amp; <code>Transfer 4.6</code>) against <b>two Style adapters</b> (<code>ID_Vintage_Beauties_v1</code> Rank-32 LoRA &amp; <code>Realism_Engine_Ideogram_V5</code> LoKr) on the exact same <code>9.3B</code> Ideogram 4.6 backbone exposes a striking <b>spectral inversion across depth</b>: Style adapters <i>expand</i> dimensionality in late blocks (<code>Vintage Beauties</code> rises <code>4.60 → 7.14</code>; <code>Realism V5</code> explodes <code>399 → 896</code>, <b><code>518×</code> higher effective rank than TurboTime</b>!), whereas Turbo LoRAs <i>collapse</i> those exact same late blocks into literal Rank 1 (<code>4.03 → 1.73</code>, <code>E@r1 = 81.2%</code>). Leaving Turbo active across all 4 steps directly overwrites a creator's Style LoRA (<code>vsStyleTeacher 14.76 &gt; vsNoStyle 14.12</code> — closer to <i>no style</i> than to the Style Oracle!). Dropping Turbo after Step 1 via <b><code>5s Native Graft</code></b> (<code>2.63 s/img</code> — faster than 4s full!) slashes Style Oracle distance by <b><code>-28%</code> (<code>14.76 → 10.61</code>)</b> and restores creamy natural film highlights at <code>2.57×</code> speed!</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp24a_turbo_vs_style_lora_mi.png" alt="Exp 24A Spectral Inversion: Style LoRAs expand in late blocks (PR 399->896) while Turbo LoRAs collapse to Rank 1 (PR 4.0->1.7)" data-zoom="Exp 24A (Same 9.3B Ideogram 4.6 Backbone): Style LoRAs EXPAND effective rank in late blocks (Realism Engine V5 399->896, Vintage Beauties 4.6->7.1) because fine texture & color live in late blocks; TurboTime COLLAPSES those exact late blocks to PR=1.73 (518x lower rank, |cos|=1.000 between v1 and Transfer-4.6!).">
+    <p class="note"><b>Spectral Inversion (<code>Exp 24A</code>):</b> Style LoRAs <i>expand</i> to <code>PR = 896</code> in late blocks while TurboTime <i>collapses</i> to <code>PR = 1.73</code> (<code>518×</code> gap!).</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp24b_style_coexistence_clockmaker.jpg" alt="Exp 24B Style-LoRA Coexistence on Clockmaker (+ Realism Engine V5 @ 0.85): 5s Native Graft restores 12s Style Oracle shadows" data-zoom="Exp 24B (Clockmaker + Realism Engine V5 @ 0.85): Row 3 (847 MB Full 4s, 3.04s) crushes Realism V5 into dark HDR teal-black (vsStyleTea 14.76); Rows 5 & 7 (5s Native Graft, 2.63s — FASTER than 4s full!) slash vsStyleTea -28% to 10.61 and match Row 2 (12s Style Oracle, 6.75s)!">
+    <p class="note"><b>Style Coexistence (<code>Exp 24B</code>):</b> Rows 5 &amp; 7 (<code>5s Native Graft</code>, <code>2.63s</code>) restore Row 2's <code>12s Realism V5</code> look that Row 3 (<code>4s Full</code>) crushed (<code>-28%</code> Style drift!).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
