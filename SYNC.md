@@ -4,10 +4,10 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `aa15cbdb9ef0404943389534047cbefa1e29680b` (2026-12-11T10:44:29-05:00 dials: fix MOSS example workflow model/VAE/EmptyFlux2LatentImage paths (live-verified 4/4 PASS))
+- commit: `18dec79ce5d05e14de9235f49ec193e2b79ba3f1` (2026-12-11T13:04:38-05:00 Add 4th-family Ideogram 4.6 support and (native_base) graft to TurboUnclamp & BasinRack)
 - MAINodes version at that commit: 1.2.11
 - synced: 2026-12-11
-- command: `python tools/sync_from_mainodes.py <MAINodes checkout> --ref dials-turbo-basins-2026-12-11`
+- command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
 - check without writing: `python tools/sync_from_mainodes.py <MAINodes checkout> --check`
 
 ## What was copied
@@ -15,15 +15,15 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | area | files | bytes |
 |---|---|---|
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
-| dials package (Python) | 12 | 200077 |
+| dials package (Python) | 12 | 209761 |
 | dials research notes | 65 | 322191 |
 | example workflows | 32 | 1215404 |
 | blueprints | 2 | 153412 |
-| tests | 19 | 198351 |
+| tests | 19 | 206452 |
 | rack web file | 1 | 135143 |
 | node help pages | 4 | 16190 |
 | generated | 1 | 8560 |
-| **total** | 143 | 2571663 |
+| **total** | 143 | 2589448 |
 
 The full list is in `tools/sync_manifest.json`.
 
