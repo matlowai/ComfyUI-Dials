@@ -610,6 +610,19 @@
   </div>
 </div>
 
+<h3>Ultra-High-Res Scaling: <code>18.4s</code> Native <code>4 MP</code> Basin &amp; <code>9.44 MP</code> (<code>3072×3072</code>) Resolution-Agnostic Steering (<code>Exp 26</code>)</h3>
+<p>Compiling a dedicated <b>Native <code>4 MP</code> H3-Image Basin</b> (<code>h3img_4mp_native_b36_40_44.basin.safetensors</code>, <code>6.58 MB</code>) directly from 16 native <code>2048×2048</code> trajectories takes just <b><code>18.4 seconds</code></b> and unlocks mostly orthogonal image-native axes (<code>ch_top1 = 0.12–0.24</code> vs Video Basin): on <code>4 MP</code> Auto-Spread it jumps <b><code>LumD 56.31 → 87.05 (+55%)</code></b> and <code>DINO 27.96 → 32.86</code> at <b>exact baseline sharpness (<code>lap 23.66</code>)</b>, and on locked-seed <code>s5001</code> <code>2³=8</code> corners it delivers <b><code>2.87×</code> DINO (<code>31.50</code> vs <code>10.98</code>)</b> and <b><code>5.66×</code> LumD (<code>82.68</code> vs <code>14.62</code>)</b>! Even better, the exact same <code>4×4</code> bilinear spatial basin scales zero-retraining to <b><code>2560×1440</code> (<code>16:9</code>, <code>3.18 s/img</code>)</b> and <b><code>3072×3072</code> (<code>9.44 MP</code> in <code>9.33 s/img</code>!)</b> with genuine medium-format linen threads and skin pores verified on true <code>1:1</code> 512px center-crops (honest <code>1:1</code> crop note: use <code>s = 1.5–1.8</code> for fixed-corner sweeps to keep the all-negative <code>c0</code> corner smooth).</p>
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp26b_4mp_8corners_video_vs_native_beach.jpg" alt="Exp 26B Native 4MP Locked-Seed 8-Corners: 18.4s Native-4MP Image Basin vs Zero-Shot Video Basin (2.87x DINO)" data-zoom="Exp 26B (Native 4MP 2048px, locked seed s5001): Row 2 (18.4s Native-4MP Basin) visits 8 totally distinct coastlines, pier perspectives & strides — 2.87x DINO (31.50 vs 10.98) and 5.66x LumD (82.68 vs 14.62) over Zero-Shot Video Basin!">
+    <p class="note"><b><code>18.4s</code> Native <code>4 MP</code> Basin vs Video Basin (<code>Exp 26B</code>):</b> Unlocks <code>2.87×</code> DINO &amp; <code>5.66×</code> LumD across 8 distinct coastlines on locked seed <code>s5001</code>!</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp26c_9mp_3072x3072_1to1_crops.jpg" alt="Exp 26C True 1:1 512px Pixel Center-Crops at 9.44 MP (3072x3072, 9.33 s/img)" data-zoom="Exp 26C (True 1:1 512px Pixel Center-Crops at 9.44 MP 3072x3072, 9.33 s/img): c3 (++-) & c7 (+++) deliver genuine medium-format linen weave, backlit hair & skin pores across dramatically shifted 9.44 MP scenes (while honest 1:1 inspection catches painterly stippling on extreme c0 at s=2.5 -> calibrate s=1.5-1.8 for corners!).">
+    <p class="note"><b><code>9.44 MP</code> (<code>3072×3072</code>) <code>1:1</code> Pixel Crops (<code>Exp 26C</code>):</b> True medium-format linen weave &amp; pores at <code>9.33 s/img</code> (<code>c3</code>/<code>c7</code> spotless; <code>s=1.5–1.8</code> for <code>c0</code>).</p>
+  </div>
+</div>
+
 <!-- ====================================================================== -->
 <h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
 <ol>
