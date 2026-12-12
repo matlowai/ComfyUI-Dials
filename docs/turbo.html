@@ -147,6 +147,7 @@
     <a class="btn" href="#truth">1-Scalar Proof</a>
     <a class="btn" href="#comfy">ComfyUI Nodes &amp; 265 KB LoRAs</a>
     <a class="btn" href="#h3">MiniMax-H3 Video</a>
+    <a class="btn" href="#seven-families">7 Families &amp; 9 Workflows</a>
     <a class="btn" href="moss.html">MOSS Dials</a>
     <a class="btn" href="index.html">Dials Home</a>
   </div>
@@ -157,7 +158,8 @@
     <a href="#truth">2³ AdaLN Truth Table</a>
     <a href="#comfy">Nodes &amp; Zero-Hook LoRAs</a>
     <a href="#h3">Cross-Arch H3 Video</a>
-    <a href="#howto">How to Run</a>
+    <a href="#seven-families">7 Families · 2,384-Item Pareto · HD DeRoPE</a>
+    <a href="#howto">How to Run (9 Workflows)</a>
   </nav>
 </header>
 
@@ -681,9 +683,59 @@
 </div>
 
 <!-- ====================================================================== -->
-<h2 id="howto"><small>ready today · MOSS-Image · MiniMax H3 · Krea 2 · Ideogram 4.6</small>How to Run the Winner in ComfyUI</h2>
+<h2 id="seven-families"><small>7 live DiT families · 9/9 verified workflows · 2,384 unseen OOD evaluations</small>Seven Live DiT Backbones, Master OOD Super-Pareto &amp; HD DeRoPE</h2>
+<p>Expanding beyond our first four architectures to <b>7 independently validated LIVE DiT families</b> — adding <b><code>Z-Image 6.15B</code></b> (30-block NextDiT), <b><code>LTX-2.5 22B AV</code></b> (48-block Joint Audio-Visual DiT), and <b><code>Qwen-Image 2.1</code></b> (32-block Zero-Shift Single-Stream DiT) alongside <code>MOSS-Image</code>, <code>MiniMax-H3</code> (Video / Image / HD / DeRoPE), <code>Krea 2</code>, and <code>Ideogram 4.6</code> — establishes three paper-ready laws across <b><code>2,384</code> completely unseen OOD evaluations</b> and <b><code>9/9</code> live-executed ComfyUI workflows</b>:</p>
+<ul>
+  <li><b>Cross-Family Master Unseen-OOD Super-Pareto (<code>Exp 48</code>, <code>2,384</code> Unseen Renders/Clips):</b> Across every single one of our 7 OOD benchmarks (<code>MOSS-Image 20p</code>, <code>Krea 2 20p</code>, <code>MiniMax-H3 480p 20p</code>, <code>MiniMax-H3 4MP 20p</code>, <code>Ideogram 4.6 20p</code>, <code>Z-Image 20p</code>, and <code>LTX-2.5 22B AV 12p</code>), our zero-backprop controls strictly expand the DINOv2 / Patch / Luminance diversity frontier along a flat-or-rising <code>CLIP-ViT-L/14</code> line — with <b>zero teacher rollouts at inference</b>.</li>
+  <li><b>All <code>9/9</code> Shipped Example Workflows Live-Verified (<code>Exp 48</code>):</b> Native <code>MAIDialBasinRack</code> + <code>MAIDialTurboUnclamp</code> support now spans all 7 LIVE DiT families out of the box (including <code>Z-Image</code> <code>1.09s</code> 4-step, <code>LTX-2.5 22B</code> Joint Video+Audio <code>49f</code> steering, and <code>Qwen-Image 2.1</code> prefix-cache-safe tail slicing), with all <code>19/19</code> real <code>.basin.safetensors</code> files passing automated unit &amp; live execution tests.</li>
+  <li><b>First Joint Audio-Visual Basin Steering on <code>LTX-2.5 22B</code> (<code>Exp 44</code>):</b> Steering the audio stream independently dials acoustic intensity by <b><code>3.52 dB</code></b> on a fixed seed while holding visuals nearly constant (<code>LumD 0.26</code>); across 12 unseen 49f AV prompts (<code>192</code> clips), <code>+Pre-Cliff</code> lifts <code>DINO +6.9%</code> (<code>26.06</code>), <code>+2D Depth</code> hits TOP <code>CLIP 29.51</code> &amp; <code>tCos 0.9250</code>, and <code>+Joint AV</code> hits TOP sharpness (<code>lap 11.96</code>) &amp; Audio Spectral Diversity (<code>11.85</code>).</li>
+  <li><b>Sandwich-<code>RMSNorm</code> Architectural Law &amp; Z-Image Triple-Stack (<code>Exp 45</code>):</b> On <code>Z-Image 6.15B</code>, <code>NextDiT</code> applies <code>ffn_norm2</code> <i>after</i> <code>feed_forward.w2</code>, self-clamping additive early-block <code>w2</code> LoRAs (<code>DINO 0.76–1.21</code> despite <code>R² = 0.960</code>), whereas residual-stream <code>MAIDialBasinRack</code> injects <i>after</i> <code>ffn_norm2</code> and moves <b><code>10×</code> farther</b> (<code>DINO 8.43–12.27</code>, and <code>LumD 43.8</code> at <code>2K 1536px</code> in <code>5.8s</code>). Meanwhile, our <code>8s Native Graft</code> + <code>2D Basins</code> Creator Triple-Stack cuts Style LoRA drift by <b><code>-20.6%</code> to <code>-23.5%</code></b> across <code>1NK H4TCH1NG</code> &amp; <code>Grainscape</code> at <b><code>3.6×</code> Oracle speed</b> while exploding diversity up to <b><code>+80.6%</code></b>!</li>
+  <li><b>Native HD <code>1280×704</code> (<code>768p</code>) <code>73f</code> Spatial Basins × Temporal DeRoPE &amp; Calibrated <code>9.44 MP</code> Sweet Spot (<code>Exp 46</code>):</b> Same-seed <code>c0 ↔ c7</code> Spatial Basin choreography flips (e.g. cartwheel vs inverted high-kick flip; opposite knight cloak sweeps) survive full <code>73f → 209–260f</code> native HD <code>768p</code> Temporal DeRoPE (<code>PatD 1.043×–1.083×</code>, <code>BurstLap +11.6% to +22.3%</code>, <code>tCos → 0.901–0.932</code>). At <b><code>9.44 MP</code> (<code>3072×3072</code>)</b>, <code>SPATIAL-ONLY s=1.20</code> (<code>8.05 s/img</code>) hits <code>DINO 20.73 · PatD 60.76 · LumD 96.51</code> with <b>0/30 stipple/halftone artifacts</b> across all true <code>1:1</code> 512px pixel crops.</li>
+  <li><b>7th LIVE DiT Family — <code>Qwen-Image 2.1</code> 32-Block Single-Stream Zero-Shift DiT (<code>Exp 47</code>):</b> Empirical 32-block PR atlas locates the exact late cliff at <code>B29 → B31</code> (<code>13.2 → 8.8</code>, Spatial Std <code>3.6×</code>); live <code>+2D Spatial Auto-Spread</code> (<code>4.77 s/img</code>) lifts <code>CLIP 29.97 → 30.09</code>, <code>PatD 52.6 → 55.5</code>, <code>LumD +9.1%</code>, flips the pier on <code>beach s5004</code>, keeps <code>8/8</code> letter-perfect <code>OPEN 24H / FLAT WHITE $4.50</code>, and hits <code>Clockmaker EarlyRow LumD 3.36× LateCol</code> (<code>32/32</code> spotless).</li>
+</ul>
+
+<div class="strip">
+  <img src="turbo/exp48_7panel_master_ood_pareto.png" alt="Exp 48 7-Panel 2,384-Item Cross-Family Unseen-OOD Master Super-Pareto Frontier" data-zoom="Exp 48 Flagship 7-Panel Master Unseen-OOD Super-Pareto (2,384 completely unseen evaluations across 7 LIVE DiT backbones: MOSS-Image, Krea 2, MiniMax-H3 480p Video, MiniMax-H3 4MP Image, Ideogram 4.6, Z-Image 6.15B, and LTX-2.5 22B AV — zero teacher rollouts at inference!).">
+  <p class="note"><b>Flagship 7-Panel Cross-Family Master OOD Super-Pareto (<code>2,384</code> Unseen Evaluations):</b> Every single DiT family expands diversity along a flat-or-rising <code>CLIP-ViT-L/14</code> frontier with zero teacher passes at inference.</p>
+</div>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/q15_all9_workflows_verified.jpg" alt="All 9 Shipped ComfyUI Workflows Live-Verified Across 7 DiT Families" data-zoom="All 9/9 shipped ComfyUI example workflows executed live end-to-end across all 7 DiT families: MOSS 4s Winner, MOSS 5s Graft, H3 480p Video, Krea 2 Micro-Basins, IG 4.6 5s Native Graft, H3-Image 4MP, Z-Image 6.15B (1.09s 4-step!), LTX-2.5 22B Joint AV (49f), and Qwen-Image 2.1 2D Spatial Basins.">
+    <p class="note"><b>All <code>9/9</code> Shipped Workflows Live-Verified:</b> One unified <code>ComfyUI-Dials</code> / <code>MAINodes</code> codebase steering all 7 LIVE DiT backbones.</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp46a_hd768p_basins_derope_swordswoman_cartwheel.jpg" alt="Exp 46A Native HD 1280x704 768p 73f Spatial Basins x Temporal DeRoPE on Swordswoman Cartwheel" data-zoom="Exp 46A (First Native HD 1280x704 768p 73f Same-Seed Spatial Basins x Temporal DeRoPE): c0 (traditional cartwheel, BurstLap +22.3%, tCos 0.932) vs c7 (inverted high-kick flip, BurstLap +19.2%, tCos 0.923, PatD 1.043x) — same-seed choreography divergence survives full 209-260f HD temporal dilation!">
+    <p class="note"><b>Native HD <code>1280×704</code> (<code>768p</code>) <code>73f</code> Basins × Temporal DeRoPE (<code>Exp 46A</code>):</b> Same-seed <code>c0 ↔ c7</code> choreography flip survives <code>73f → 260f</code> dilation (<code>BurstLap +22.3%</code>, <code>tCos 0.932</code>)!</p>
+  </div>
+</div>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp45b_zimage_style_ink_hatching_clockmaker.jpg" alt="Exp 45B Z-Image 6.15B Style Coexistence & Creator Triple-Stack on 1NK H4TCH1NG" data-zoom="Exp 45B (Z-Image 6.15B + 1NK H4TCH1NG @ 0.85): 8s Native Graft (4.19s) cuts style drift -20.6% & hits TOP CLIP 30.60; Creator Triple-Stack (+2D Basins, 3.94s, 3.6x faster than 25s Oracle) explodes DINO +80.6% (12.0->21.7) & LumD +50.6% while keeping crisp ink cross-hatching!">
+    <p class="note"><b>Z-Image 6.15B Creator Triple-Stack (<code>Exp 45B</code>, <code>3.94s</code>):</b> Cuts <code>1NK H4TCH1NG</code> drift <code>-20.6%</code> while exploding <code>DINO +80.6%</code> at <code>3.6×</code> Oracle speed!</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp46b_h3img_9mp_s12_s14_1to1_crops.jpg" alt="Exp 46B Calibrated 9.44 MP 3072x3072 Spatial-Only s=1.20 True 1:1 512px Crops (0/30 Artifacts)" data-zoom="Exp 46B (Calibrated 9.44 MP 3072x3072 SPATIAL-ONLY s=1.20, 8.05 s/img): DINO 20.73, PatD 60.76, LumD 96.51 — cuts c0 peak 1:1 Laplacian -31% with 0/30 stipple/halftone artifacts across genuine wrought-iron, glassblower sparks, frosted grass & LP spines!">
+    <p class="note"><b>Calibrated <code>9.44 MP</code> Golden Sweet Spot (<code>Exp 46B</code>, <code>8.05s</code>):</b> <code>SPATIAL-ONLY s=1.20</code> delivers <code>0/30</code> artifact <code>1:1</code> crops (<code>PatD 60.76 · LumD 96.51</code>)!</p>
+  </div>
+</div>
+
+<div class="two-up">
+  <div class="strip">
+    <img src="turbo/exp44b_ltx25_ood12_pareto.png" alt="Exp 44B LTX-2.5 22B AV 12-Prompt Unseen OOD Video & Audio Pareto (192 Clips)" data-zoom="Exp 44B (LTX-2.5 22B AV 12-Prompt Unseen OOD Pareto, 192 49f AV clips): +Pre-Cliff lifts DINO +6.9% (26.06), +2D Depth hits TOP CLIP (29.51) & tCos (0.9250), and +Joint AV hits TOP sharpness (lap 11.96) & Audio Spectral Diversity (11.85)!">
+    <p class="note"><b>LTX-2.5 22B AV 12-Prompt OOD Video &amp; Audio Pareto (<code>Exp 44B</code>, <code>192</code> Clips):</b> First Joint Audio-Visual basin steering proof (<code>3.52 dB</code> acoustic dial + top <code>CLIP 29.51</code> &amp; <code>lap 11.96</code>).</p>
+  </div>
+  <div class="strip">
+    <img src="turbo/exp47b_qwen21_2d_grid_clockmaker.jpg" alt="Exp 47B Qwen-Image 2.1 7th LIVE DiT Family 4x4 2D Depth Grid on Clockmaker (32/32 Spotless)" data-zoom="Exp 47B (7th LIVE DiT Family — Qwen-Image 2.1 32-Block Single-Stream Zero-Shift DiT, Clockmaker 4x4 2D Grid): 32/32 spotless renders with EarlyRow LumD 3.36x LateCol, plus +2D Spatial Auto-Spread lifting CLIP 29.97->30.09 & PatD 52.6->55.5 at 4.77 s/img!">
+    <p class="note"><b>7th LIVE DiT Family — <code>Qwen-Image 2.1</code> <code>4×4</code> 2D Grid (<code>Exp 47B</code>):</b> <code>32/32</code> spotless frames (<code>EarlyRow LumD 3.36× LateCol</code>, <code>8/8</code> crisp typography).</p>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<h2 id="howto"><small>ready today · 7 live DiT families · 9/9 live-verified workflows</small>How to Run the Winner in ComfyUI</h2>
 <ol>
-  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies) — or drag any of the <b>6 live-verified example workflows</b> in <code>examples/dials/</code> (<code>dials_moss_turbo_unclamp_winner_4s.json</code>, <code>dials_moss_turbo_quality_graft_5s.json</code>, <code>dials_h3_turbo_unclamp_video_basins.json</code>, <code>dials_krea2_turbo_unclamp_micro_basins.json</code>, <code>dials_ig46_native_graft_5s_basins.json</code>, <code>dials_h3_image_4mp_9mp_basins.json</code>) straight into ComfyUI! <i>(<code>MAIDialBasinRack</code> automatically remaps 50-block H3 basins <code>[36,40,44]→[33,37,41]</code> on 47-block structurally pruned <code>HyperFlowModel</code> checkpoints.)</i></li>
+  <li>Install <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a> or <a href="https://github.com/matlowai/ComfyUI-Dials">ComfyUI-Dials</a> (zero extra dependencies) — or drag any of the <b>9 live-verified example workflows across all 7 LIVE DiT families</b> in <code>examples/dials/</code> (<code>dials_moss_turbo_unclamp_winner_4s.json</code>, <code>dials_moss_turbo_quality_graft_5s.json</code>, <code>dials_h3_turbo_unclamp_video_basins.json</code>, <code>dials_krea2_turbo_unclamp_micro_basins.json</code>, <code>dials_ig46_native_graft_5s_basins.json</code>, <code>dials_h3_image_4mp_9mp_basins.json</code>, <code>dials_zimage_2d_spatial_basins.json</code>, <code>dials_ltx25_joint_av_basins.json</code>, and <code>dials_qwen21_2d_spatial_basins.json</code>) straight into ComfyUI! <i>(<code>MAIDialBasinRack</code> auto-detects all 7 DiT families — including <code>LTXAVModel</code> Video+Audio, <code>Qwen-Image 2.1</code> prefix-cache tail slicing, and automatic 50→47 block remapping on structurally pruned <code>HyperFlowModel</code> checkpoints.)</i></li>
   <li><b>4-Step Daily Driver Winner (zero pre-pruning required):</b> Drop in <code>Turbo Unclamp (alpha)</code> (<code>MAIDialTurboUnclamp</code>), select any MOSS-Image 4-step Turbo LoRA (either the full <code>1.13 GB</code> file with <code>max_rank = 1</code>, <code>min_block = 21</code> on-the-fly, or a pre-pruned <code>1.83–4.47 MB</code> file), set <b><code>mean_clamp = 0.25</code></b> (or <code>0.00</code> on pure scenery for max pose spread), and sample at <code>4 steps · CFG 1.0 · euler / simple</code>.</li>
   <li><b>5-Step Quality Graft Winner:</b> On the same <code>MAIDialTurboUnclamp</code> node, set <code>graft_lora_name</code> to an <code>8-step Rank-4</code> LoRA with <code>graft_start_step = 3</code>, <code>graft_max_rank = 4</code>, and sample at <code>5 steps · CFG 1.0</code>.</li>
   <li><b>Fixed-Seed Permuter &amp; Auto-Spread:</b> Chain <code>Basin Dial Rack (alpha)</code> (<code>MAIDialBasinRack</code>) after <code>Turbo Unclamp</code> with a <code>.basin.safetensors</code> file in <code>models/loras/dials/basins/</code> — dial <code>permute_corner</code> (<code>0–7</code>) on a locked seed, or turn up <code>auto_spread_radius</code> for automatic per-seed variety.</li>
