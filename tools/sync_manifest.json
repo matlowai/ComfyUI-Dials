@@ -1,5 +1,5 @@
 {
- "source_commit": "7016d78e1f4263fbabf3dbb51f05c2540d422367",
+ "source_commit": "da766fd35a7194d817924b7f00e4ae5119432ff5",
  "files": [
   "blueprints/Dials - H3 + De-rope.json",
   "blueprints/Dials - Image.json",
@@ -105,6 +105,8 @@
   "examples/dials/dials_ig46_native_graft_5s_basins_api.json",
   "examples/dials/dials_krea2_turbo_unclamp_micro_basins.json",
   "examples/dials/dials_krea2_turbo_unclamp_micro_basins_api.json",
+  "examples/dials/dials_ltx25_joint_av_basins.json",
+  "examples/dials/dials_ltx25_joint_av_basins_api.json",
   "examples/dials/dials_moss_turbo_quality_graft_5s.json",
   "examples/dials/dials_moss_turbo_quality_graft_5s_api.json",
   "examples/dials/dials_moss_turbo_unclamp_winner_4s.json",
@@ -115,6 +117,8 @@
   "examples/dials/dials_picture_pika_derope_api.json",
   "examples/dials/dials_prompt_set_pika_derope.json",
   "examples/dials/dials_prompt_set_pika_derope_api.json",
+  "examples/dials/dials_qwen21_2d_spatial_basins.json",
+  "examples/dials/dials_qwen21_2d_spatial_basins_api.json",
   "examples/dials/dials_rack_pika_derope.json",
   "examples/dials/dials_rack_pika_derope_api.json",
   "examples/dials/dials_simple_pika_derope.json",
@@ -123,6 +127,8 @@
   "examples/dials/dials_simple_pika_derope_kj_api.json",
   "examples/dials/dials_two_pictures_pika_derope.json",
   "examples/dials/dials_two_pictures_pika_derope_api.json",
+  "examples/dials/dials_zimage_2d_spatial_basins.json",
+  "examples/dials/dials_zimage_2d_spatial_basins_api.json",
   "tests/test_dial_basins.py",
   "tests/test_dial_blocks.py",
   "tests/test_dial_combine.py",
