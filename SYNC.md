@@ -4,9 +4,9 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `984609ee18d3c640c1704d897a7e320cbc346316` (2026-12-11T18:17:48-05:00 dials: auto-remap pruned HyperFlow basins, polish 4-9MP tooltips, add H3-Image 4MP/9MP workflow)
+- commit: `7016d78e1f4263fbabf3dbb51f05c2540d422367` (2026-12-12T05:00:18-05:00 Add native 7-family BasinDialRack support: Z-Image, Qwen-Image 2.1, and LTX-2.5 Joint AV)
 - MAINodes version at that commit: 1.2.11
-- synced: 2026-12-11
+- synced: 2026-12-12
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
 - check without writing: `python tools/sync_from_mainodes.py <MAINodes checkout> --check`
 
@@ -15,15 +15,15 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | area | files | bytes |
 |---|---|---|
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
-| dials package (Python) | 12 | 211665 |
+| dials package (Python) | 12 | 221809 |
 | dials research notes | 65 | 322191 |
 | example workflows | 36 | 1244643 |
 | blueprints | 2 | 153412 |
-| tests | 19 | 210366 |
+| tests | 19 | 221090 |
 | rack web file | 1 | 135143 |
 | node help pages | 4 | 16190 |
 | generated | 1 | 8560 |
-| **total** | 147 | 2624505 |
+| **total** | 147 | 2645373 |
 
 The full list is in `tools/sync_manifest.json`.
 
