@@ -4,8 +4,8 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `a54e522e1b5315774dd32d8bd096af44edd913a8` (2026-12-16T17:57:07-05:00 dials: show source pairs/recipe in dial info panel & add plain-English editor banner)
-- MAINodes version at that commit: 1.2.13
+- commit: `6c0c2d488f4b815740affe976445935b83727031` (2026-12-16T18:10:47-05:00 release: v1.2.14)
+- MAINodes version at that commit: 1.2.14
 - synced: 2026-12-16
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
 - check without writing: `python tools/sync_from_mainodes.py <MAINodes checkout> --check`

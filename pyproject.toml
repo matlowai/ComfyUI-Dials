@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-dials"
 description = "Training-free steering dials for MiniMax H3, MOSS-Image, Krea 2 and Ideogram 4.6: turn prompt pairs or pictures into a 14 KB file that works like a LoRA strength slider. Includes Dial Rack (step envelopes, time curves, holds), Turbo Unclamp, 8-family Basin Dial Rack, and the original five Dials nodes."
-version = "0.3.0"
+version = "0.3.1"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []
