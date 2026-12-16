@@ -7,10 +7,21 @@ Choose your own files in the loader nodes after opening one.
 
 ## Run with this pack alone
 
-These use the Dial Rack and ComfyUI's own nodes, nothing else. They sit in `_archive/`.
+These use the Dial Rack, Turbo Unclamp, Basin Dial Rack, and ComfyUI's own nodes, nothing else.
 
 | workflow | what it shows |
 |---|---|
+| `dials_ig46_concept_rack.json` | Ideogram 4.6 5-step Native Graft (`MAIDialTurboUnclamp`) + Concept `MAIDialRack` (`dials/ig46_sinister.safetensors`) |
+| `dials_ig46_native_graft_5s_basins.json` | Ideogram 4.6 5-step Native Graft + Early Spatial & Late Style `MAIDialBasinRack` |
+| `dials_moss_turbo_unclamp_winner_4s.json` | MOSS-Image 4-step Turbo Unclamp + `MAIDialBasinRack` |
+| `dials_moss_turbo_quality_graft_5s.json` | MOSS-Image 5-step Quality Graft (`MAIDialTurboUnclamp`) |
+| `dials_krea2_turbo_unclamp_micro_basins.json` | Krea 2 Turbo Unclamp + micro `MAIDialBasinRack` |
+| `dials_h3_image_4mp_9mp_basins.json` | MiniMax H3 Image 4MP/9MP `MAIDialBasinRack` |
+| `dials_h3_turbo_unclamp_video_basins.json` | MiniMax H3 Video Turbo Unclamp + `MAIDialBasinRack` |
+| `dials_flux2_klein_hybrid_2d_basins.json` | FLUX.2 Klein hybrid 2D `MAIDialBasinRack` |
+| `dials_ltx25_joint_av_basins.json` | LTX-2.5 joint A/V `MAIDialBasinRack` |
+| `dials_qwen21_2d_spatial_basins.json` | Qwen-Image-2.1 2D spatial `MAIDialBasinRack` |
+| `dials_zimage_2d_spatial_basins.json` | Z-Image 2D spatial `MAIDialBasinRack` |
 | `_archive/one_dial.json` | the Dial Rack with one dial |
 | `_archive/four_dials.json` | the Dial Rack with four dials |
 | `_archive/pika_rack.json` | the Dial Rack on Pika H3 Flex (a LoRA loader before the rack) |

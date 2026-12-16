@@ -1,0 +1,14 @@
+# Ideogram 4.6 sinister concept dial prompt pairs (24 pairs = 4 templates x 6 subjects)
+# Use with MAIDialMake (inject: post_refiner, debias: true, nuisance_dims: 3)
+#
+# Subjects:
+# a smiling shopkeeper behind a wooden counter
+# a quiet suburban street at dusk
+# a stone cottage along a forest path
+# a young woman looking toward the camera
+# an old library reading room with lamps
+# a small town carnival booth at twilight
+{subject}, cheerful, warm, inviting, innocent and peaceful atmosphere. ||| {subject}, sinister, menacing, ominous, unsettling and malevolent atmosphere.
+{subject} bathed in bright gentle warmth, safe and friendly mood. ||| {subject} shrouded in eerie dread, sinister shadows and creeping malice.
+{subject} looking wholesome, gentle, and reassuring. ||| {subject} looking deeply sinister, threatening, and wicked.
+A joyful, welcoming scene of {subject} full of innocence and calm. ||| A sinister, foreboding scene of {subject} full of dark menace and dread.

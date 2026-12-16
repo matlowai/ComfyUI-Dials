@@ -54,7 +54,8 @@ and crisper frames. [▶ Full video with timings, motion and sharpness](assets/p
 |---|---|---|
 | **Dial Rack & Basin nodes** (`MAIDialRack`, `MAIDialMake`, `MAIDialMakeFromPictures`, `MAIDialMakeFromVideos`, `MAIDialCombine`, `MAIDialHoldMap`, `MAIDialTurboUnclamp`, `MAIDialBasinRack`) | `dials/*.py`, `web/` | Menu category **MAINodes/Dials**. Documented in **[dials/README.md](dials/README.md)** and **[Turbo Unclamp & Basins](https://matlowai.github.io/ComfyUI-Dials/turbo.html)**: the rack, step envelopes, block strengths, time curves, holds, presets, the map, the dial editor, Turbo Unclamp, Basin Dial Rack, and model families (MiniMax H3, MOSS-Image, Krea 2, Ideogram 4.6, plus 8-family basins). |
 | **Original nodes** (`DialsMakeDial`, `DialsApplyDial`, `DialsLoadDial`, `DialsCombineDials`, `DialsSaveDial`) | `nodes.py` | Menu category **Dials**. Unchanged from 0.1.0; MiniMax H3 only. Described [below](#original-nodes-category-dials). |
-| Released dial files | `dials/*.safetensors` | Unchanged. See [Released dials](#released-dials-dials). |
+| Released dial files | `dials/*.safetensors` | MiniMax H3 motion + villainy pack, plus Ideogram 4.6 starter dial (`ig46_sinister.safetensors`). See [Released dials](#released-dials-dials). |
+| Bundled probe banks | `dials/_probes/` | `h3-probes-v1.json` + 14 `h3p_*.safetensors` axes (~185 KB) used automatically by the Dial Editor (✎) and Profile Wheel (overridable in `models/loras/dials/_probes/`). |
 | Example workflows | `workflows/` (original nodes), `examples/dials/` (rack) | Most of the `examples/dials/` workflows also use de-rope nodes from ComfyUI-MAINodes (`H3TimeSmear` and others); the three in `examples/dials/_archive/` named `one_dial`, `four_dials` and `pika_rack` use only the rack and core nodes. The full list, per workflow, is in [examples/dials/README.md](examples/dials/README.md). |
 | Blueprints | `blueprints/` | *Dials - Image* and *Dials - H3 + De-rope* (the second needs ComfyUI-MAINodes). Not auto-listed; copy one into a `subgraphs/` folder to get it in ComfyUI's blueprint list, or use MAINodes, which lists both. |
 | Notes | `dials/ROADMAP.md`, `dials/LESSONS.md`, `dials/docs/`, `dials/research/` | The roadmap, what was learned, design notes and the open research folder. |
@@ -156,14 +157,15 @@ These are the five nodes this pack started with. For the Dial Rack nodes see [di
    git clone https://github.com/matlowai/ComfyUI-Dials
    ```
    No extra dependencies.
-2. Copy `dials/*.safetensors` into `ComfyUI/models/loras/dials/`.
+2. Copy `dials/*.safetensors` into `ComfyUI/models/loras/dials/` (probe banks under `dials/_probes/` are loaded automatically from the pack; no need to copy them).
 3. Load a workflow:
    - `workflows/dials_studio_h3.json`: the motion slider plus an evil slot on H3 text-to-video, with audio;
    - `workflows/dial_maker_h3.json`: make and preview your own dial;
    - `workflows/dials_pika_h3_flex*.json`: the motion dial on Pika H3 Flex (6 steps), with and without de-rope. See
      [Pika H3 Flex + Dials](#pika-h3-flex--dials).
+   - `examples/dials/dials_ig46_concept_rack.json` and `dials_ig46_native_graft_5s_basins.json`: Ideogram 4.6 5-step Native Graft with `MAIDialRack` (`ig46_sinister`) or `MAIDialBasinRack` (runs with this pack alone).
    - `examples/dials/_archive/one_dial.json`, `four_dials.json`, `pika_rack.json`: the Dial Rack with one or several
-     dials. The other `examples/dials/` workflows add de-rope and need ComfyUI-MAINodes
+     dials. The other `examples/dials/` workflows either run standalone (Turbo Unclamp / Basins) or add de-rope from ComfyUI-MAINodes
      ([which workflow needs what](examples/dials/README.md)).
 
    API-format twins (`*_api.json`) are included.
@@ -171,7 +173,7 @@ These are the five nodes this pack started with. For the Dial Rack nodes see [di
 **Requirements:** MiniMax H3 in ComfyUI (Comfy-Org repack). For the original nodes, other DiTs with a text
 projection and refiner are a table entry away (`TEXT_PROJECTIONS` in `nodes.py`). The Dial Rack nodes need a ComfyUI
 that includes MiniMax H3 support; on one that does not, they are left out with a line in the log and the original
-nodes still load. MOSS-Image and Krea 2 are supported by the Dial Rack nodes only.
+nodes still load. MOSS-Image, Krea 2 and Ideogram 4.6 are supported by the Dial Rack nodes only.
 
 **Writing good pairs:**
 - Make A and B identical except for the one quality you want.
@@ -210,6 +212,12 @@ sweet spot; **+4 is extreme** (sinister at +4 goes almost pitch black).
 These have been checked on a handful of scenes (an office, a library, a two-line dialogue), so treat them as
 creative tools, not guarantees. Pair files for every dial are in `example_pairs/`. The library, with demo videos, is
 on Hugging Face: **[MATLOWAI/H3-Dials](https://huggingface.co/MATLOWAI/H3-Dials)**.
+
+### Ideogram 4.6 starter dial (hook)
+
+| file | mode | A (−) | B (+) | notes |
+|---|---|---|---|---|
+| `ig46_sinister.safetensors` | hook (`llm_cond_proj`) | wholesome, cheerful, inviting, peaceful | sinister, menacing, ominous, shadowed | 24 pairs (6 subjects × 4), agreement 0.885, `\|dial\|` 0.56. Verified across 3 scenes on 5-step Native Graft & 12-step Native: useful ±1.5…±4.0 (keeps sign text readable), overcooks near ±8.0. Pair file: `example_pairs/ig46_sinister.txt`. Workflow: `examples/dials/dials_ig46_concept_rack.json`. |
 
 ## Pika H3 Flex + Dials
 
@@ -301,10 +309,11 @@ H3.
 
 - **AGPL-3.0** (`LICENSE`): everything in this repository **except the dial weight files**: the node code, workflows,
   pair files, scripts and docs.
-- **MiniMax H3 Community License Agreement:** the dial weight files only, i.e. `dials/*.safetensors` and any dial you
-  make with these nodes. They are Model Derivatives of MiniMax H3.
+- **MiniMax H3 Community License Agreement:** the MiniMax H3 dial and probe weight files only, i.e. `dials/h3_*.safetensors`,
+  `dials/_probes/h3p_*.safetensors`, and any H3 dial you make with these nodes. They are Model Derivatives of MiniMax H3.
   - A copy of the Agreement: `dials/LICENSE-MiniMax-H3-Community.txt`.
   - The required notice: `dials/NOTICE`.
   - Use is limited to the Agreement's Applicable Territory and its Acceptable Use Policy.
+- Ideogram 4.6 dial files (`dials/ig46_*.safetensors`) are prompt-pair vectors computed from Ideogram 4.6 Dev and Qwen3-VL-8B, not MiniMax H3 derivatives.
 
 Nothing else in this repository is covered by the MiniMax license.

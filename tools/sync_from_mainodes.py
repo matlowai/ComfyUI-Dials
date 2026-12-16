@@ -12,7 +12,8 @@ was copied. The MAINodes checkout is only read.
 What is shared (RULES below): the `dials/` Python package with its docs and research notes, the Dial Rack's web file and
 node help pages, the dial tests, the example workflows and the two blueprints. Everything is copied byte for byte except:
   - web/dial_rack.js: two import lines point at this pack's stand-ins instead of MAINodes' Snap modules (REWRITES);
-  - *.safetensors files are skipped (SKIP_SUFFIXES): this script adds no weight files;
+  - *.safetensors files outside dials/_probes/ are skipped (SKIP_SUFFIXES): research/model weights are not copied,
+    while the tiny bundled probe banks under dials/_probes/ are synced so the Dial Editor and Profile Wheel work out of the box;
   - web/standalone/model_graph.js is generated from MAINodes' snap_cards/models.json (file name, family and kind only).
 A file that was copied by an earlier sync and is gone from MAINodes is reported, not deleted.
 """
@@ -33,6 +34,7 @@ RULES = [
     ("dials package (Python)", "dials/*.py", lambda p: p),
     ("dials docs (README, ROADMAP, LESSONS, docs/)", "dials/*.md", lambda p: p),
     ("dials docs (README, ROADMAP, LESSONS, docs/)", "dials/docs/**", lambda p: p),
+    ("probe banks", "dials/_probes/**", lambda p: p),
     ("dials research notes", "dials/research/**", lambda p: p),
     ("tests", "tests/test_dial*.py", lambda p: p),
     ("rack web file", "web/dial_rack.js", lambda p: p),
@@ -42,6 +44,7 @@ RULES = [
     ("blueprints", "subgraphs/Dials - *.json", lambda p: "blueprints/" + p.split("/", 1)[1]),
 ]
 SKIP_SUFFIXES = (".safetensors", ".sft", ".ckpt", ".pt", ".pth", ".bin", ".gguf")
+ALLOW_WEIGHT_PREFIXES = ("dials/_probes/",)
 # exact line -> replacement; each must occur exactly once in the file, or the sync stops
 REWRITES = {
     "web/dial_rack.js": [
@@ -81,7 +84,7 @@ def plan(source, commit):
     for path in sorted(p for p in tracked if p):
         for area, pattern, to in RULES:
             if matches(path, pattern):
-                if path.endswith(SKIP_SUFFIXES):
+                if path.endswith(SKIP_SUFFIXES) and not path.startswith(ALLOW_WEIGHT_PREFIXES):
                     skipped.append(path)
                 else:
                     out.append((area, path, to(path)))
@@ -209,7 +212,7 @@ def main():
         "",
         "## Not copied",
         "",
-        "Weight files are never copied by the script. Skipped at this commit:",
+        "Weight files (outside bundled `dials/_probes/` banks) are never copied by the script. Skipped at this commit:",
         "",
         *([f"- `{p}`" for p in skipped] or ["- (none)"]),
         "",

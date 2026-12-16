@@ -4,9 +4,9 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `ec51f764d23d032d7b04e18e49b16da18e849ad7` (2026-12-15T21:27:25-05:00 dials: add Ideogram 4.6 prompt-pair concept dial support (llm_cond_proj), tests & HF workflow default)
-- MAINodes version at that commit: 1.2.12
-- synced: 2026-12-15
+- commit: `65637a2bb7bcebc3078650481cf9baed9837e96e` (2026-12-16T16:53:18-05:00 dials: bundle h3-probes-v1 with fallback & add Ideogram 4.6 concept rack workflow)
+- MAINodes version at that commit: 1.2.13
+- synced: 2026-12-16
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
 - check without writing: `python tools/sync_from_mainodes.py <MAINodes checkout> --check`
 
@@ -14,16 +14,17 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 
 | area | files | bytes |
 |---|---|---|
-| dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322697 |
-| dials package (Python) | 12 | 226008 |
+| dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 323646 |
+| dials package (Python) | 12 | 227018 |
+| probe banks | 16 | 190530 |
 | dials research notes | 65 | 322191 |
-| example workflows | 44 | 1323518 |
+| example workflows | 46 | 1339072 |
 | blueprints | 2 | 153412 |
-| tests | 19 | 226856 |
+| tests | 19 | 230932 |
 | rack web file | 1 | 135143 |
-| node help pages | 4 | 16690 |
+| node help pages | 4 | 16786 |
 | generated | 1 | 8728 |
-| **total** | 155 | 2735243 |
+| **total** | 173 | 2947458 |
 
 The full list is in `tools/sync_manifest.json`.
 
@@ -48,7 +49,7 @@ Every copied file is byte-identical to MAINodes at the commit above, except:
 
 ## Not copied
 
-Weight files are never copied by the script. Skipped at this commit:
+Weight files (outside bundled `dials/_probes/` banks) are never copied by the script. Skipped at this commit:
 
 - `dials/research/word_dials/h3_jc_biolum.safetensors`
 - `dials/research/word_dials/h3_jc_bland.safetensors`
