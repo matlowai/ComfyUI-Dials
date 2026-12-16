@@ -3,8 +3,9 @@
 **[▶ Demo video and project page](https://matlowai.github.io/ComfyUI-Dials/)**
 
 > **This pack now contains the full Dials node set** (since 0.2.0): the Dial Rack (any number of dials, step envelopes,
-> strength over the clip, holds, a map and an interaction view), Make Dial from prompt pairs, pictures or videos, and
-> MOSS-Image and Krea 2 support. It is the same code as the Dials part of
+> strength over the clip, holds, a map and an interaction view), Make Dial from prompt pairs, pictures or videos,
+> **Turbo Unclamp** (`MAIDialTurboUnclamp`) and **Basin Dial Rack** (`MAIDialBasinRack`), plus MOSS-Image, Krea 2,
+> Ideogram 4.6, and 8-family Basin support. It is the same code as the Dials part of
 > [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes), under the same node ids, without the rest of
 > MAINodes. See [What is in this pack](#what-is-in-this-pack). The five original nodes are still here, so older
 > workflows open as before. Start with the **[step-by-step guide](https://matlowai.github.io/ComfyUI-Dials/guide.html)**.
@@ -51,7 +52,7 @@ and crisper frames. [▶ Full video with timings, motion and sharpness](assets/p
 
 | part | where | notes |
 |---|---|---|
-| **Dial Rack nodes** (`MAIDialRack`, `MAIDialMake`, `MAIDialMakeFromPictures`, `MAIDialMakeFromVideos`, `MAIDialCombine`, `MAIDialHoldMap`) | `dials/*.py`, `web/` | Menu category **MAINodes/Dials**. Documented in **[dials/README.md](dials/README.md)**: the rack, step envelopes, block strengths, time curves, holds, presets, the map, the dial editor, model families. |
+| **Dial Rack & Basin nodes** (`MAIDialRack`, `MAIDialMake`, `MAIDialMakeFromPictures`, `MAIDialMakeFromVideos`, `MAIDialCombine`, `MAIDialHoldMap`, `MAIDialTurboUnclamp`, `MAIDialBasinRack`) | `dials/*.py`, `web/` | Menu category **MAINodes/Dials**. Documented in **[dials/README.md](dials/README.md)** and **[Turbo Unclamp & Basins](https://matlowai.github.io/ComfyUI-Dials/turbo.html)**: the rack, step envelopes, block strengths, time curves, holds, presets, the map, the dial editor, Turbo Unclamp, Basin Dial Rack, and model families (MiniMax H3, MOSS-Image, Krea 2, Ideogram 4.6, plus 8-family basins). |
 | **Original nodes** (`DialsMakeDial`, `DialsApplyDial`, `DialsLoadDial`, `DialsCombineDials`, `DialsSaveDial`) | `nodes.py` | Menu category **Dials**. Unchanged from 0.1.0; MiniMax H3 only. Described [below](#original-nodes-category-dials). |
 | Released dial files | `dials/*.safetensors` | Unchanged. See [Released dials](#released-dials-dials). |
 | Example workflows | `workflows/` (original nodes), `examples/dials/` (rack) | Most of the `examples/dials/` workflows also use de-rope nodes from ComfyUI-MAINodes (`H3TimeSmear` and others); the three in `examples/dials/_archive/` named `one_dial`, `four_dials` and `pika_rack` use only the rack and core nodes. The full list, per workflow, is in [examples/dials/README.md](examples/dials/README.md). |
