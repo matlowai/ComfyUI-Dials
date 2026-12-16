@@ -4,7 +4,7 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `65637a2bb7bcebc3078650481cf9baed9837e96e` (2026-12-16T16:53:18-05:00 dials: bundle h3-probes-v1 with fallback & add Ideogram 4.6 concept rack workflow)
+- commit: `a54e522e1b5315774dd32d8bd096af44edd913a8` (2026-12-16T17:57:07-05:00 dials: show source pairs/recipe in dial info panel & add plain-English editor banner)
 - MAINodes version at that commit: 1.2.13
 - synced: 2026-12-16
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
@@ -15,16 +15,16 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 | area | files | bytes |
 |---|---|---|
 | dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 323646 |
-| dials package (Python) | 12 | 227018 |
+| dials package (Python) | 12 | 231291 |
 | probe banks | 16 | 190530 |
 | dials research notes | 65 | 322191 |
 | example workflows | 46 | 1339072 |
 | blueprints | 2 | 153412 |
-| tests | 19 | 230932 |
-| rack web file | 1 | 135143 |
-| node help pages | 4 | 16786 |
+| tests | 19 | 233708 |
+| rack web file | 1 | 139670 |
+| node help pages | 4 | 16882 |
 | generated | 1 | 8728 |
-| **total** | 173 | 2947458 |
+| **total** | 173 | 2959130 |
 
 The full list is in `tools/sync_manifest.json`.
 
@@ -32,7 +32,7 @@ The full list is in `tools/sync_manifest.json`.
 
 Every copied file is byte-identical to MAINodes at the commit above, except:
 
-1. `web/dial_rack.js`: two import lines (sha256 of this pack's copy: `07d389f2298ec020232019c220f3b9198e4c1886aa522474bd5b97db06790b42`).
+1. `web/dial_rack.js`: two import lines (sha256 of this pack's copy: `e23aa3f853ad15f0d91ba1f8d3af86192473ffc4d18e7bb65b650125cf44c96d`).
    ```diff
    -import * as dialCatalog from "./snap/dials.js";
    +import * as dialCatalog from "./standalone/dial_catalog.js";
