@@ -4,9 +4,9 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 `tools/sync_from_mainodes.py`; run that script to update the copy, and do not edit the copied files here.
 
 - source: https://github.com/matlowai/ComfyUI-MAINodes.git
-- commit: `da766fd35a7194d817924b7f00e4ae5119432ff5` (2026-12-12T05:04:43-05:00 Add 7th, 8th, and 9th shipped BasinDialRack workflows (Z-Image 4s, LTX-2.5 Joint AV, Qwen-Image 2.1))
-- MAINodes version at that commit: 1.2.11
-- synced: 2026-12-12
+- commit: `ec51f764d23d032d7b04e18e49b16da18e849ad7` (2026-12-15T21:27:25-05:00 dials: add Ideogram 4.6 prompt-pair concept dial support (llm_cond_proj), tests & HF workflow default)
+- MAINodes version at that commit: 1.2.12
+- synced: 2026-12-15
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
 - check without writing: `python tools/sync_from_mainodes.py <MAINodes checkout> --check`
 
@@ -14,16 +14,16 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 
 | area | files | bytes |
 |---|---|---|
-| dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322335 |
-| dials package (Python) | 12 | 221809 |
+| dials docs (README, ROADMAP, LESSONS, docs/) | 7 | 322697 |
+| dials package (Python) | 12 | 226008 |
 | dials research notes | 65 | 322191 |
-| example workflows | 42 | 1303784 |
+| example workflows | 44 | 1323518 |
 | blueprints | 2 | 153412 |
-| tests | 19 | 221090 |
+| tests | 19 | 226856 |
 | rack web file | 1 | 135143 |
-| node help pages | 4 | 16190 |
-| generated | 1 | 8560 |
-| **total** | 153 | 2704514 |
+| node help pages | 4 | 16690 |
+| generated | 1 | 8728 |
+| **total** | 155 | 2735243 |
 
 The full list is in `tools/sync_manifest.json`.
 

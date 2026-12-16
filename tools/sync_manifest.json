@@ -1,5 +1,5 @@
 {
- "source_commit": "da766fd35a7194d817924b7f00e4ae5119432ff5",
+ "source_commit": "ec51f764d23d032d7b04e18e49b16da18e849ad7",
  "files": [
   "blueprints/Dials - H3 + De-rope.json",
   "blueprints/Dials - Image.json",
@@ -97,6 +97,8 @@
   "examples/dials/_archive/one_dial_api.json",
   "examples/dials/_archive/pika_rack.json",
   "examples/dials/_archive/pika_rack_api.json",
+  "examples/dials/dials_flux2_klein_hybrid_2d_basins.json",
+  "examples/dials/dials_flux2_klein_hybrid_2d_basins_api.json",
   "examples/dials/dials_h3_image_4mp_9mp_basins.json",
   "examples/dials/dials_h3_image_4mp_9mp_basins_api.json",
   "examples/dials/dials_h3_turbo_unclamp_video_basins.json",

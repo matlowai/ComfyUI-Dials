@@ -12,6 +12,10 @@ export const GRAPH = {
   {
    "name": "MiniMax H3",
    "names": "minimax|pika|(^|_)h3(_|$)"
+  },
+  {
+   "name": "Ideogram 4.6",
+   "names": "ideogram|(^|_)ig4"
   }
  ],
  "files": [
@@ -384,6 +388,11 @@ export const GRAPH = {
    "file": "h3_antiburn_universal_v1.safetensors",
    "family": "MiniMax H3",
    "kind": "lora"
+  },
+  {
+   "file": "ideogram_4.6_bf16.safetensors",
+   "family": "Ideogram 4.6",
+   "kind": "base"
   }
  ]
 };
