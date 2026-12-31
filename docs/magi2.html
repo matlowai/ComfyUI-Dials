@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dials on MAGI-2</title>
 <meta name="description" content="Training-free dials on MAGI-2: an ink flash that lands on the hit of a sword clash for about 15 % more render time, and dials that act on one object. Early alpha.">
-<meta property="og:title" content="Dials on MAGI-2 · an ink flash on the hit">
-<meta property="og:description" content="A dial that switches on for half a second as two katanas meet, inside one generation. Early alpha.">
-<meta property="og:image" content="https://matlowai.github.io/ComfyUI-Dials/magi2/katana_fast.jpg">
+<meta property="og:title" content="Dials on MAGI-2 · finds the face, fires on the smack">
+<meta property="og:description" content="Rainbow cracks on a face the moment a punch lands, set off by the clip's own sound. One generation. Early alpha.">
+<meta property="og:image" content="https://matlowai.github.io/ComfyUI-Dials/magi2/punch_follow.jpg">
 <style>
   /* Matches the Dials site: one dark theme, gold accent, system type. */
   :root { --bg: #0e0f13; --panel: #171920; --line: #25262c; --fg: #f2f2f0; --muted: #9a9ba0;
@@ -21,6 +21,8 @@
   .tag { color: var(--gold); font-size: clamp(18px, 2.6vw, 22px); margin: 0 0 16px; }
   h2 { font-size: 28px; margin: 56px 0 6px; text-wrap: balance; }
   h2 small { display: block; font-size: 13px; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  h3 { font-size: 20px; margin: 22px 0 8px; color: var(--gold); }
+  ol li { margin-bottom: 6px; max-width: 75ch; }
   h4 { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-weight: 600; }
   p { margin: 0 0 14px; max-width: 75ch; }
   a { color: var(--blue); }
@@ -58,18 +60,36 @@
 <main>
 <header>
   <h1>Dials on MAGI-2</h1>
-  <p class="tag">The same sliders on a new video model, and one that fires on the hit.</p>
+  <p class="tag">Sliders for a new video model, and effects that find a face and fire on the hit.</p>
   <p>Dials now work on MAGI-2: write two sentences, get a strength slider, no training. A dial can cover the whole clip, one part
     of the picture, or a moment.</p>
   <p class="flag">Early alpha, under active development. Everything here is one seed. Expect rough edges, and tell us what breaks.</p>
   <div class="buttons">
-    <a class="btn primary" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_ink_pulse.json">Ink pulse workflow</a>
+    <a class="btn primary" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_punch_follow.json">Punch workflow</a>
+    <a class="btn" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_ink_pulse.json">Ink pulse workflow</a>
     <a class="btn" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_masked_dial.json">Masked dial workflow</a>
     <a class="btn" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/dials/README.md#magi-2">How it works and what to expect</a>
     <a class="btn" href="index.html">Dials home</a>
   </div>
-  <nav><a href="#pulse">A flash on the hit</a> <a href="#mask">One object only</a> <a href="#status">What works so far</a> <a href="#start">Try it</a></nav>
+  <nav><a href="#punch">Finds the face, fires on the smack</a> <a href="#pulse">A flash on the hit</a> <a href="#mask">One object only</a> <a href="#status">What works so far</a> <a href="#start">Try it</a></nav>
 </header>
+
+<h2 id="punch">Finds the face, fires on the smack</h2>
+<p>Rainbow cracks burst across his face as the punch lands, stay on him as his head snaps round, and fade. Nobody drew a mask or set a time:
+  the model's own attention finds the face, and the smack in its own sound sets it off. One generation, nothing edited in afterwards.</p>
+<div class="strip tall"><div class="row"><figure><video controls loop playsinline preload="none" poster="magi2/punch_follow.jpg" src="magi2/punch_follow.mp4"></video><figcaption><span class="k">Follows the face, fires on the sound</span><span>9 min 45 s, with the 3 extra steps, on another card</span></figcaption></figure><figure><video controls loop playsinline preload="none" poster="magi2/punch_base.jpg" src="magi2/punch_base.mp4"></video><figcaption><span class="k">The same clip without it</span><span>6 min 52 s</span></figcaption></figure></div></div>
+<h3>How to do it</h3>
+<ol>
+  <li>Load the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_punch_follow.json">punch workflow</a>. It has two prompts.</li>
+  <li><b>Main prompt:</b> your scene. Name the thing to follow (<em>"slams hard into his face"</em>) and ask for one clear sound
+    (<em>"one single loud, heavy smack … No music or speech"</em>).</li>
+  <li><b>Second prompt:</b> the same scene with only the change (<em>"his whole face splits into a dense web of glowing cracks …"</em>).</li>
+  <li>On <b>MAGI-2 Dial Region Prompt</b>, type <code>face, cheek</code> into <code>follow_words</code> and turn on <code>on_sound</code>. <code>fade</code> sets how
+    long it lingers.</li>
+  <li>Run it. The console tells you what it found: <code>follows face, cheek; sound hits at 1.37 s</code>.</li>
+</ol>
+<p class="small">It runs the first 3 steps once to look and listen, then starts again from the same noise. Tested on this one scene so far. Music, crowds or several
+  people in frame will probably confuse it. Leave <code>on_sound</code> off to have the change follow the face all the time.</p>
 
 <h2 id="pulse">A flash on the hit</h2>
 <p>An impact-frame dial at +4.5 switches on for half a second, exactly as the blades meet. The scene snaps to black-and-white ink
@@ -98,6 +118,7 @@
   <tr><th>feature</th><th>state</th></tr>
   <tr><td>Dials from two sentences</td><td>works (night, derelict, impact frame)</td></tr>
   <tr><td>A moment in the clip (time curves)</td><td>works for the ink flash; a night dial on a 2 s clip changed the whole clip</td></tr>
+  <tr><td>Following a face and firing on a sound (second prompts)</td><td>works on the punch; one scene tried</td></tr>
   <tr><td>Part of the picture (masks, second prompts)</td><td>works for single objects</td></tr>
   <tr><td>Dials from pictures</td><td>weak at +2; higher strengths not tried yet</td></tr>
   <tr><td>Dials from videos, per-block strengths, step envelopes, music-driven curves</td><td>built, not judged in renders yet</td></tr>
@@ -107,11 +128,13 @@
 <ul>
   <li>Install <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI">MAGI-2-ComfyUI</a> by alisson-anjos with its models, and
     <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a>. MAGI-2 is for non-commercial use.</li>
-  <li>Load the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_ink_pulse.json">ink pulse</a> or the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_masked_dial.json">masked dial</a> workflow. Both make their own dial.</li>
-  <li>For a flash on a hit, render once with the row off, find the moment of contact, then put the pulse there.</li>
+  <li>Load the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_ink_pulse.json">ink pulse</a> or the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_masked_dial.json">masked dial</a> workflow for dials; both make their own dial.</li>
+  <li>The workflows save with MAI Video Out, which signs the file and marks it as AI-generated (C2PA Content Credentials). <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/docs/CALIFORNIA_AI_DISCLOSURE.md">Why, and California's labelling law</a>.</li>
+  <li>For a specific effect on one small thing, start with a second prompt: it draws what you wrote. Dials can work there too, but one of our three drew nothing through a small mask.</li>
+  <li>For a dial that flashes on a hit, render once with the row off, find the moment of contact, then put the pulse there.</li>
   <li>Keep the sampler's <code>speed_mode</code> on Exact; the rack stops with a message if a setting would bypass the dials.</li>
 </ul>
-<footer>Made with ComfyUI-MAINodes and MAGI-2-ComfyUI (alisson-anjos). MAGI-2 clips are AI-generated with MAGI-2 by Sand.ai, shared non-commercially; the model is for non-commercial use under the MAGI Model Community License Agreement, Copyright © 2026 SANDAI PTE. LIMITED. Not affiliated with or endorsed by Sand.ai. The comparison clip is MiniMax H3 with Pika H3 Flex. Powered by MiniMax H3.</footer>
+<footer>All clips on this page are AI-generated. Made with ComfyUI-MAINodes and MAGI-2-ComfyUI (alisson-anjos). MAGI-2 clips are AI-generated with MAGI-2 by Sand.ai, shared non-commercially; the model is for non-commercial use under the MAGI Model Community License Agreement, Copyright © 2026 SANDAI PTE. LIMITED. Not affiliated with or endorsed by Sand.ai. The comparison clip is MiniMax H3 with Pika H3 Flex. Powered by MiniMax H3.</footer>
 </main>
 </body>
 </html>

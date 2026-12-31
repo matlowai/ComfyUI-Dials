@@ -264,13 +264,17 @@ git clone https://github.com/matlowai/ComfyUI-MAINodes</code></pre>
   <tr><td>MiniMax H3 (incl. Pika H3 Flex)</td><td>everything on this page</td><td>±0.5 to ±2</td></tr>
   <tr><td>MOSS-Image</td><td>text dials, rack, holds, envelopes</td><td>about ±4, overcooks near ±8</td></tr>
   <tr><td>Krea 2</td><td>partial: one side of day–night and weather</td><td>to about −4; colour grades break</td></tr>
+  <tr><td>Ideogram 4.6</td><td>text and picture dials, rack, dials or a second prompt in part of the picture (mask)</td><td>text ±1.5 to ±4; pictures about 6 to 9</td></tr>
+  <tr><td>MAGI-2 (early alpha)</td><td>text dials, masks, time curves, a second prompt that follows a face and fires on a sound; <a href="magi2.html">how to</a>. Its own rack and maker nodes</td><td>looks +2; a short pulse +4 to +5</td></tr>
 </table></div>
 <p>The nodes detect the model; there is nothing to set. A dial made for one model refuses to load on another.
-  Picture dials, the wheel and the editor are H3 only.</p>
+  Picture dials work on H3 and Ideogram 4.6 (weak so far on MAGI-2); the wheel and the editor are H3 only. Example workflows for both are in
+  <a href="https://github.com/matlowai/ComfyUI-MAINodes/tree/main/examples/dials">examples/dials</a>.</p>
 
 <h2 id="trouble">11. When it goes wrong</h2>
 <div class="table-wrap"><table>
   <tr><th>you see</th><th>try</th></tr>
+  <tr><td>MAGI-2: a dial does nothing inside a small mask</td><td>Try shorter wording in the pairs, or use MAGI-2 Dial Region Prompt (a second prompt) for that spot.</td></tr>
   <tr><td>Nothing changes</td><td>Raise the strength (picture dials need more). Check the row is on and nothing else is soloed.</td></tr>
   <tr><td>The whole scene changes</td><td>Lower the strength; past +1.5 scenes restage. Check the pairs differ in one thing only.</td></tr>
   <tr><td>The dial brings something extra (outfits, colour)</td><td>Pairs leak. A psychedelic dial also brings rave outfits at +2.5. Add a hold pair, or remove that probe in the editor.</td></tr>
