@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dials on MAGI-2</title>
+<meta name="description" content="Training-free dials on MAGI-2: an ink flash that lands on the hit of a sword clash for about 15 % more render time, and dials that act on one object. Early alpha.">
+<meta property="og:title" content="Dials on MAGI-2 · an ink flash on the hit">
+<meta property="og:description" content="A dial that switches on for half a second as two katanas meet, inside one generation. Early alpha.">
+<meta property="og:image" content="https://matlowai.github.io/ComfyUI-Dials/magi2/katana_fast.jpg">
+<style>
+  /* Matches the Dials site: one dark theme, gold accent, system type. */
+  :root { --bg: #0e0f13; --panel: #171920; --line: #25262c; --fg: #f2f2f0; --muted: #9a9ba0;
+          --gold: #ffc145; --blue: #4f8ff7; --warn: #f08a4b; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding-block: 0 64px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header { padding: 48px 0 12px; }
+  h1 { font-size: clamp(40px, 8vw, 72px); line-height: 1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .tag { color: var(--gold); font-size: clamp(18px, 2.6vw, 22px); margin: 0 0 16px; }
+  h2 { font-size: 28px; margin: 56px 0 6px; text-wrap: balance; }
+  h2 small { display: block; font-size: 13px; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  h4 { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  p { margin: 0 0 14px; max-width: 75ch; }
+  a { color: var(--blue); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; margin: 4px 0 8px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 20px; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel);
+         color: var(--fg); text-decoration: none; font-weight: 600; }
+  .btn.primary { background: var(--gold); color: #141519; border-color: var(--gold); }
+  .strip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 14px 0; }
+  .strip .note { color: var(--muted); font-size: 14px; }
+  .row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  figure { margin: 0; min-width: 0; }
+  video { width: 100%; max-width: 100%; aspect-ratio: 640 / 352; border-radius: 8px; border: 1px solid var(--line); background: #000; display: block; }
+  figcaption { font-size: 13px; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; color: var(--muted); }
+  .k { color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .flag { color: var(--warn); font-weight: 600; }
+  details.pairs { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+  details.pairs summary { cursor: pointer; font-weight: 600; }
+  details.pairs summary:focus-visible, .btn:focus-visible, video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  .small { font-size: 14px; color: var(--muted); }
+  ul li { margin-bottom: 6px; max-width: 75ch; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 56px; padding-top: 20px; }
+  .pic { max-width: 420px; width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  table { border-collapse: collapse; font-size: 14px; margin: 8px 0 16px; }
+  th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 600; }
+  .tall video { aspect-ratio: 832 / 480; }
+  .tall .row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Dials on MAGI-2</h1>
+  <p class="tag">The same sliders on a new video model, and one that fires on the hit.</p>
+  <p>Dials now work on MAGI-2: write two sentences, get a strength slider, no training. A dial can cover the whole clip, one part
+    of the picture, or a moment.</p>
+  <p class="flag">Early alpha, under active development. Everything here is one seed. Expect rough edges, and tell us what breaks.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_ink_pulse.json">Ink pulse workflow</a>
+    <a class="btn" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_masked_dial.json">Masked dial workflow</a>
+    <a class="btn" href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/dials/README.md#magi-2">How it works and what to expect</a>
+    <a class="btn" href="index.html">Dials home</a>
+  </div>
+  <nav><a href="#pulse">A flash on the hit</a> <a href="#mask">One object only</a> <a href="#status">What works so far</a> <a href="#start">Try it</a></nav>
+</header>
+
+<h2 id="pulse">A flash on the hit</h2>
+<p>An impact-frame dial at +4.5 switches on for half a second, exactly as the blades meet. The scene snaps to black-and-white ink
+  and comes back in colour. It happens inside one generation; nothing is edited in afterwards.</p>
+<div class="strip tall"><div class="row"><figure><video controls loop playsinline preload="none" poster="magi2/katana_fast.jpg" src="magi2/katana_fast.mp4"></video><figcaption><span class="k">Fast method (default)</span><span>13 min 35 s</span></figcaption></figure><figure><video controls loop playsinline preload="none" poster="magi2/katana_base.jpg" src="magi2/katana_base.mp4"></video><figcaption><span class="k">No dial</span><span>11 min 51 s, same seed</span></figcaption></figure><figure><video controls loop playsinline preload="none" poster="magi2/katana_blend.jpg" src="magi2/katana_blend.mp4"></video><figcaption><span class="k">Blend method</span><span>22 min 53 s</span></figcaption></figure><figure><video controls loop playsinline preload="none" poster="magi2/katana_h3.jpg" src="magi2/katana_h3.mp4"></video><figcaption><span class="k">MiniMax H3, for comparison</span><span>same dial wording, strength and pulse length</span></figcaption></figure></div></div>
+<div class="scroll"><table>
+  <tr><th></th><th>render time</th><th>lowest colour in the flash</th><th>colour after it</th></tr>
+  <tr><td>MAGI-2, fast</td><td>1.15×</td><td>3 %</td><td>94 %</td></tr>
+  <tr><td>MAGI-2, blend</td><td>1.9×</td><td>11 %</td><td>103 %</td></tr>
+  <tr><td>MiniMax H3, blend</td><td>not timed here</td><td>23 %</td><td>92 %</td></tr>
+</table></div>
+<p class="small">Colour is each clip's mean chroma against the same model's clip without a dial. MAGI-2: 832×480, 25 fps, 5 s, 16 steps, one RTX PRO 6000 Max-Q.
+  H3: 1280×704, 24 fps, 6 steps.</p>
+<p><b>Fast</b> gives the model a second copy of the prompt with the dial in it, and each moment reads that copy as much as the curve
+  says. It adds no model calls. <b>Blend</b> is how our H3 time curves work: predict with and without the dial at every step and mix them per moment.
+  Blend stayed a little closer to the clip without the dial (compare the right fighter's opening pose). Start with fast.</p>
+
+<h2 id="mask">One object only</h2>
+<p>With a mask, only part of the video reads the dial, or a second prompt. Here the mask is the left half of the frame.</p>
+<div class="strip"><div class="row"><figure><video controls loop playsinline preload="none" poster="magi2/cottage_base.jpg" src="magi2/cottage_base.mp4"></video><figcaption><span class="k">No dial</span><span></span></figcaption></figure><figure><video controls loop playsinline preload="none" poster="magi2/cottage_derelict_left.jpg" src="magi2/cottage_derelict_left.mp4"></video><figcaption><span class="k">Derelict dial, left half</span><span>strength 2</span></figcaption></figure><figure><video controls loop playsinline preload="none" poster="magi2/cottage_brick_left.jpg" src="magi2/cottage_brick_left.mp4"></video><figcaption><span class="k">Second prompt, left half</span><span>dark red brick</span></figcaption></figure></div></div>
+<p>The change stays on its cottage, but the rest of the shot is not frozen: the sky and grass shift, and the second prompt also resized both houses.
+  Things that light the whole scene, such as night, spread past the mask.</p>
+
+<h2 id="status">What works so far</h2>
+<div class="scroll"><table>
+  <tr><th>feature</th><th>state</th></tr>
+  <tr><td>Dials from two sentences</td><td>works (night, derelict, impact frame)</td></tr>
+  <tr><td>A moment in the clip (time curves)</td><td>works for the ink flash; a night dial on a 2 s clip changed the whole clip</td></tr>
+  <tr><td>Part of the picture (masks, second prompts)</td><td>works for single objects</td></tr>
+  <tr><td>Dials from pictures</td><td>weak at +2; higher strengths not tried yet</td></tr>
+  <tr><td>Dials from videos, per-block strengths, step envelopes, music-driven curves</td><td>built, not judged in renders yet</td></tr>
+</table></div>
+
+<h2 id="start">Try it</h2>
+<ul>
+  <li>Install <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI">MAGI-2-ComfyUI</a> by alisson-anjos with its models, and
+    <a href="https://github.com/matlowai/ComfyUI-MAINodes">ComfyUI-MAINodes</a>. MAGI-2 is for non-commercial use.</li>
+  <li>Load the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_ink_pulse.json">ink pulse</a> or the <a href="https://github.com/matlowai/ComfyUI-MAINodes/blob/main/examples/dials/dials_magi2_masked_dial.json">masked dial</a> workflow. Both make their own dial.</li>
+  <li>For a flash on a hit, render once with the row off, find the moment of contact, then put the pulse there.</li>
+  <li>Keep the sampler's <code>speed_mode</code> on Exact; the rack stops with a message if a setting would bypass the dials.</li>
+</ul>
+<footer>Made with ComfyUI-MAINodes and MAGI-2-ComfyUI (alisson-anjos). MAGI-2 clips are AI-generated with MAGI-2 by Sand.ai, shared non-commercially; the model is for non-commercial use under the MAGI Model Community License Agreement, Copyright © 2026 SANDAI PTE. LIMITED. Not affiliated with or endorsed by Sand.ai. The comparison clip is MiniMax H3 with Pika H3 Flex. Powered by MiniMax H3.</footer>
+</main>
+</body>
+</html>
