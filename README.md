@@ -56,7 +56,7 @@ and crisper frames. [▶ Full video with timings, motion and sharpness](assets/p
 | **Original nodes** (`DialsMakeDial`, `DialsApplyDial`, `DialsLoadDial`, `DialsCombineDials`, `DialsSaveDial`) | `nodes.py` | Menu category **Dials**. Unchanged from 0.1.0; MiniMax H3 only. Described [below](#original-nodes-category-dials). |
 | Released dial files | `dials/*.safetensors` | MiniMax H3 motion + villainy pack, plus Ideogram 4.6 starter dial (`ig46_sinister.safetensors`). See [Released dials](#released-dials-dials). |
 | Bundled probe banks | `dials/_probes/` | `h3-probes-v1.json` + 14 `h3p_*.safetensors` axes (~185 KB) used automatically by the Dial Editor (✎) and Profile Wheel (overridable in `models/loras/dials/_probes/`). |
-| Example workflows | `workflows/` (original nodes), `examples/dials/` (rack) | Most of the `examples/dials/` workflows also use de-rope nodes from ComfyUI-MAINodes (`H3TimeSmear` and others); the three in `examples/dials/_archive/` named `one_dial`, `four_dials` and `pika_rack` use only the rack and core nodes. The full list, per workflow, is in [examples/dials/README.md](examples/dials/README.md). |
+| Example workflows | `workflows/` (original nodes), `examples/dials/` (rack) | **All of them need [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes)** for the save node, and many also for its de-rope nodes (`H3TimeSmear` and others). See [Signed saves](#signed-saves). The dial nodes themselves do not need it. What each workflow needs besides that is in [examples/dials/README.md](examples/dials/README.md). |
 | Blueprints | `blueprints/` | *Dials - Image* and *Dials - H3 + De-rope* (the second needs ComfyUI-MAINodes). Not auto-listed; copy one into a `subgraphs/` folder to get it in ComfyUI's blueprint list, or use MAINodes, which lists both. |
 | Notes | `dials/ROADMAP.md`, `dials/LESSONS.md`, `dials/docs/`, `dials/research/` | The roadmap, what was learned, design notes and the open research folder. |
 | Tests | `tests/` | `python tests/test_dial_rack.py` and the other `tests/test_*.py`; CPU only, no model files. They use the ComfyUI checkout two folders up, or `$COMFYUI_ROOT`. |
@@ -184,6 +184,13 @@ nodes still load. MOSS-Image, Krea 2 and Ideogram 4.6 are supported by the Dial 
 The report gives two numbers:
 - **Pair agreement:** the mean cosine of each pair's difference to the dial. Above 0.6 is a clean direction.
 - **Debias removed:** how much of the raw difference was generic wording shift.
+
+## Signed saves
+
+The example workflows save with **MAI Video Out** and **MAI Image Out** from [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes). They mark the
+file as AI-generated, list the model files used, and sign it on your computer (C2PA Content Credentials). Why, and what it does not do:
+[California's AI labelling law and the signed save nodes](https://github.com/matlowai/ComfyUI-MAINodes/blob/main/docs/CALIFORNIA_AI_DISCLOSURE.md). Check a file with
+[MATLOWAI Verify](https://huggingface.co/spaces/MATLOWAI/verify). Without MAINodes the save node shows as missing; ComfyUI's Save Video or Save Image works in its place, unsigned.
 
 ## Released dials (`dials/`)
 

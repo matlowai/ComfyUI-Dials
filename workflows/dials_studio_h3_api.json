@@ -186,7 +186,7 @@
   }
  },
  "18": {
-  "class_type": "SaveVideo",
+  "class_type": "MAIVideoOutVideo",
   "inputs": {
    "filename_prefix": "video/dials",
    "format": "mp4",

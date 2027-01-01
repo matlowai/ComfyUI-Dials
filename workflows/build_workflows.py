@@ -5,7 +5,7 @@ The column layout / overlap check follows the MOSS preset builder in the author'
 
   python3 workflows/build_workflows.py
 Writes workflows/dials_studio_h3.json, workflows/dial_maker_h3.json, workflows/dials_pika_h3_flex.json, dials_pika_h3_flex_derope.json and *_api.json
-(API twins, used for testing).
+(API twins, used for testing). They save with MAI Video Out from ComfyUI-MAINodes, which signs the file as AI-generated.
 """
 import json
 import os
@@ -112,7 +112,7 @@ def h3_render(g, model_src, note, prompt=PROMPT, length=124, seed=1001, prompt_l
     avae = g.node("VAELoader", "left", 320, [AUDIO_VAE], outputs=[("VAE", "VAE")], api={"vae_name": AUDIO_VAE}, title="Audio VAE")
     adec = g.node("VAEDecodeAudio", "right", 420, inputs=[("samples", "LATENT", None), ("vae", "VAE", None)], outputs=[("AUDIO", "AUDIO")], api={})
     vid = g.node("CreateVideo", "right", 420, [24, 8], inputs=[("images", "IMAGE", None), ("audio", "AUDIO", None)], outputs=[("VIDEO", "VIDEO")], api={"fps": 24.0})
-    save = g.node("SaveVideo", "right", 420, [prefix, "auto", "auto"], inputs=[("video", "VIDEO", None)], outputs=[],
+    save = g.node("MAIVideoOutVideo", "right", 420, [prefix, "auto", "auto"], inputs=[("video", "VIDEO", None)], outputs=[("video", "VIDEO")], title="Save (signed)",
                   api={"filename_prefix": prefix, "format": "mp4", "codec": "h264"})
     g.link(model_src[0], model_src[1], guider, "model")
     if not pika:
@@ -292,7 +292,7 @@ def pika_derope(sigmas=PIKA_DEROPE_SIGMAS, steps_title="De-rope steps: inject 0.
                   api={"fps": 24, "reference_mix": 1.0, "audio_source": "keep the original performance (safe default)"},
                   title="Audio: keep pass 1's original", color=GREEN)
     vid2 = g.node("CreateVideo", "far2", W, [24, 8], inputs=[("images", "IMAGE", None), ("audio", "AUDIO", None)], outputs=[("VIDEO", "VIDEO")], api={"fps": 24.0})
-    save2 = g.node("SaveVideo", "far2", W, ["video/dials_pika_derope", "auto", "auto"], inputs=[("video", "VIDEO", None)], outputs=[],
+    save2 = g.node("MAIVideoOutVideo", "far2", W, ["video/dials_pika_derope", "auto", "auto"], inputs=[("video", "VIDEO", None)], outputs=[("video", "VIDEO")], title="Save (signed)",
                    api={"filename_prefix": "video/dials_pika_derope", "format": "mp4", "codec": "h264"})
     for s_, slot, d, nm in ((p1["latent"], 0, oracle, "samples"), (oracle, 0, remap, "hold_map"), (p1["images"], 0, smear, "images"),
                             (remap, 0, smear, "hold_map"), (p1["audio"], 0, asmear, "audio"), (smear, 1, asmear, "hold_map"),

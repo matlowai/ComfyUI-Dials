@@ -719,7 +719,7 @@
   },
   {
    "id": 19,
-   "type": "SaveVideo",
+   "type": "MAIVideoOutVideo",
    "pos": [
     140,
     1224
@@ -738,15 +738,22 @@
      "link": 21
     }
    ],
-   "outputs": [],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
    "properties": {
-    "Node name for S&R": "SaveVideo"
+    "Node name for S&R": "MAIVideoOutVideo"
    },
    "widgets_values": [
     "video/dials_pika",
     "auto",
     "auto"
-   ]
+   ],
+   "title": "Save (signed)"
   },
   {
    "id": 20,

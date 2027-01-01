@@ -200,7 +200,7 @@
   }
  },
  "20": {
-  "class_type": "SaveVideo",
+  "class_type": "MAIVideoOutVideo",
   "inputs": {
    "filename_prefix": "video/dials_pika_plain",
    "format": "mp4",
@@ -451,7 +451,7 @@
   }
  },
  "39": {
-  "class_type": "SaveVideo",
+  "class_type": "MAIVideoOutVideo",
   "inputs": {
    "filename_prefix": "video/dials_pika_derope",
    "format": "mp4",

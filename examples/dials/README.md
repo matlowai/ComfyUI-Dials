@@ -5,9 +5,12 @@ Each workflow comes in two files: the one to open in ComfyUI, and its API-format
 The model, encoder, VAE and LoRA file names in the loaders are the names on the machine the workflows were made on.
 Choose your own files in the loader nodes after opening one.
 
-## Run with this pack alone
+**All of them save with MAI Video Out or MAI Image Out from [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes)**, which mark the file as
+AI-generated and sign it ([why](../../README.md#signed-saves)). Without MAINodes, put ComfyUI's Save Video or Save Image in its place (unsigned).
 
-These use the Dial Rack, Turbo Unclamp, Basin Dial Rack, and ComfyUI's own nodes, nothing else.
+## Need ComfyUI-MAINodes for the save node only
+
+Besides the signed save, these use the Dial Rack, Turbo Unclamp, Basin Dial Rack, and ComfyUI's own nodes, nothing else.
 
 | workflow | what it shows |
 |---|---|
@@ -27,10 +30,10 @@ These use the Dial Rack, Turbo Unclamp, Basin Dial Rack, and ComfyUI's own nodes
 | `_archive/pika_rack.json` | the Dial Rack on Pika H3 Flex (a LoRA loader before the rack) |
 
 The workflows for the five original nodes (`Dials*`) are in [`../../workflows/`](../../workflows/). Of those,
-`dials_studio_h3`, `dial_maker_h3` and `dials_pika_h3_flex` run with this pack alone; the two `*_derope*` ones need
-ComfyUI-MAINodes.
+`dials_studio_h3`, `dial_maker_h3` and `dials_pika_h3_flex` need ComfyUI-MAINodes for the save node only; the two `*_derope*` ones
+also need its de-rope nodes.
 
-## Need ComfyUI-MAINodes
+## Need ComfyUI-MAINodes for more than the save
 
 These add the de-rope pass, whose nodes (`H3TimeSmear`, `H3V2VInit`, `H3ClockRemap`, `H3ExactRecover`, `H3JerkOracle`,
 `H3AudioSmear`, `H3AudioRecover`) are in ComfyUI-MAINodes and not in this pack. With ComfyUI-MAINodes installed, it
@@ -56,11 +59,11 @@ pictures there and choose them in the Load Image nodes.
 |---|---|
 | `../../blueprints/Dials - Image.json` | this pack alone (ComfyUI's own nodes inside) |
 | `../../blueprints/Dials - H3 + De-rope.json` | ComfyUI-MAINodes |
-| `_archive/blueprints/Dials - Pika H3.json` | this pack alone (ComfyUI's own nodes inside) |
+| `_archive/blueprints/Dials - Pika H3.json` | ComfyUI-MAINodes for the save node |
 | `_archive/blueprints/Dials - Pika H3 + De-rope.json` | ComfyUI-MAINodes |
 
 ## How this list was checked
 
 2026-11-16, ComfyUI 0.45.0: every node type in each file was compared with the node list of a ComfyUI started with
 this pack as its only custom node pack, and with the list of one started with this pack and ComfyUI-MAINodes
-(v1.2.10). The workflows were not run for this check.
+(v1.2.10). The workflows were not run for this check. On 2026-12-31 the save nodes changed to the signed ones, which need MAINodes v1.2.18 or later.

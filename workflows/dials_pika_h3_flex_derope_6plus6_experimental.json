@@ -772,7 +772,7 @@
   },
   {
    "id": 20,
-   "type": "SaveVideo",
+   "type": "MAIVideoOutVideo",
    "pos": [
     140,
     1224
@@ -791,15 +791,22 @@
      "link": 22
     }
    ],
-   "outputs": [],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
    "properties": {
-    "Node name for S&R": "SaveVideo"
+    "Node name for S&R": "MAIVideoOutVideo"
    },
    "widgets_values": [
     "video/dials_pika_plain",
     "auto",
     "auto"
-   ]
+   ],
+   "title": "Save (signed)"
   },
   {
    "id": 21,
@@ -1689,7 +1696,7 @@
   },
   {
    "id": 39,
-   "type": "SaveVideo",
+   "type": "MAIVideoOutVideo",
    "pos": [
     1180,
     1712
@@ -1708,15 +1715,22 @@
      "link": 57
     }
    ],
-   "outputs": [],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
    "properties": {
-    "Node name for S&R": "SaveVideo"
+    "Node name for S&R": "MAIVideoOutVideo"
    },
    "widgets_values": [
     "video/dials_pika_derope",
     "auto",
     "auto"
-   ]
+   ],
+   "title": "Save (signed)"
   }
  ],
  "links": [

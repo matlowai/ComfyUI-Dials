@@ -10,6 +10,10 @@ The Dials code in this pack is a copy of the Dials code in ComfyUI-MAINodes. Thi
 - command: `python tools/sync_from_mainodes.py <MAINodes checkout>`
 - check without writing: `python tools/sync_from_mainodes.py <MAINodes checkout> --check`
 
+**Example workflows are newer than the rest.** On 2026-12-31 the 46 workflow files in `examples/dials/` were updated by hand from MAINodes v1.2.23
+(`d84732f`). Only their save node changed (Save Video and Save Image became the signed MAI Video Out and MAI Image Out). The code is still the
+version named above, so `--check` against that commit reports these files. The next full sync makes this note obsolete.
+
 ## What was copied
 
 | area | files | bytes |
